@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CODOGNOPOLY — anteprima</title>
+<meta name="claude:search" content="Anteprima di CODOGNOPOLY, un gioco da tavolo di compravendita immobiliare in stile dark humor ambientato a Codogno. La pagina mostra il tabellone come appare sulla TV e tre telefoni simulati con cui i giocatori lanciano i dadi, comprano vie, costruiscono case, fanno aste e scambi. Grafica scura con accenti rosso neon e verde acido.">
+<link rel="stylesheet" href="common.css">
+<style>
+  body { padding: 14px; overflow-x: hidden; }
+  h1 { font-family: 'Creepster', fantasy; font-weight: 400; color: var(--red); font-size: 34px; letter-spacing: .04em; text-shadow: 0 0 12px #ff2d4666; }
+  .intro { color: var(--mut); font-size: 15px; margin: 4px 0 12px; max-width: 900px; line-height: 1.4; }
+  .intro b { color: var(--acid); font-weight: 600; }
+  #tvWrap { position: relative; width: 100%; max-width: 1600px; margin: 0 auto; border: 6px solid #000; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 2px #2c2c3a, 0 12px 40px #000; background: #000; }
+  #tvWrap iframe { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; border: 0; transform-origin: 0 0; }
+  .lbl { text-align: center; color: var(--mut); letter-spacing: .15em; font-size: 12px; text-transform: uppercase; margin: 0 0 6px; }
+  #phones { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; margin-top: 18px; }
+  .ph iframe { width: 330px; height: 660px; border: 5px solid #000; border-radius: 28px; box-shadow: 0 0 0 2px #2c2c3a, 0 10px 30px #000; background: #0b0b10; display: block; }
+</style>
+</head>
+<body>
+<h1>CODOGNOPOLY · anteprima</h1>
+<p class="intro">Sopra c'è il <b>tabellone come appare sulla TV</b>, sotto <b>tre telefoni simulati</b>. Premi «INIZIA LA PARTITA» sul primo telefono, poi lancia i dadi dal telefono del giocatore di turno. Nella versione online ogni giocatore usa il proprio telefono inquadrando il QR.</p>
+<div class="lbl">Televisore</div>
+<div id="tvWrap"><iframe name="cdp-local:DEMO:tv" src="tv.html" title="Tabellone TV"></iframe></div>
+<div id="phones">
+  <div class="ph"><div class="lbl">Telefono 1 · capotavola</div><iframe name="cdp-local:DEMO:0:Giuseppe" src="play.html" title="Telefono 1"></iframe></div>
+  <div class="ph"><div class="lbl">Telefono 2</div><iframe name="cdp-local:DEMO:1:La Nonna" src="play.html" title="Telefono 2"></iframe></div>
+  <div class="ph"><div class="lbl">Telefono 3</div><iframe name="cdp-local:DEMO:2:Ginetto" src="play.html" title="Telefono 3"></iframe></div>
+</div>
+<script>
+  // Fa da "centralino": inoltra i messaggi tra il riquadro TV e i riquadri telefono.
+  const frames = [...document.querySelectorAll('iframe')]; let retained = null;
+  addEventListener('message', (e) => {
+    const m = e.data; if (!m || m.cdp !== 1) return;
+    if (m.kind === '_sub') { if (retained && m.subs.includes('s')) e.source.postMessage(retained, '*'); return; }
+    if (m.kind === 's' && m.retain) retained = m.obj ? m : null;
+    frames.forEach((f) => { if (f.contentWindow && f.contentWindow !== e.source) f.contentWindow.postMessage(m, '*'); });
+  });
+  const wrap = document.getElementById('tvWrap'), tv = wrap.querySelector('iframe');
+  const fit = () => { const k = wrap.clientWidth / 1600; tv.style.transform = `scale(${k})`; wrap.style.height = (900 * k) + 'px'; };
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

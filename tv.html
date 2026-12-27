@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>CODOGNOPOLY — Tabellone</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="tv.css">
+</head>
+<body>
+<div id="app">
+  <aside id="left">
+    <div class="sideTitle">GIOCATORI</div>
+    <div id="players"></div>
+  </aside>
+  <main id="boardWrap">
+    <div id="board">
+      <div id="center">
+        <div id="logo"><div class="logoTxt creep">COD<span class="sk">💀</span>GNOPOLY</div><div class="tag">LA BASSA NON PERDONA</div></div>
+        <div id="diceBox"></div>
+        <div id="status"></div>
+        <div id="auction" class="hidden"></div>
+        <div class="deck imp"><span>💥</span><b>IMPREVISTI</b></div>
+        <div class="deck voc"><span>🗣️</span><b>VOCI DI PAESE</b></div>
+        <div id="banner"></div>
+        <div id="cardBox" class="hidden"><div class="cardIn"><div class="cardDeck"></div><div class="cardTxt"></div><div class="cardWho"></div></div></div>
+      </div>
+      <div id="tokens"></div>
+      <div id="fxLayer"></div>
+    </div>
+  </main>
+  <aside id="right">
+    <div class="joinBox"><div id="qrSmall"></div><div><div class="mutl">ENTRA COL TELEFONO</div><div id="roomSmall" class="room"></div><div id="net" class="mutl"></div></div></div>
+    <div class="potBox">👑 CAPPELLO DEL RE <b id="pot"></b></div>
+    <div id="tradeBox" class="hidden"></div>
+    <div class="sideTitle">CRONACA NERA</div>
+    <div id="log"></div>
+    <div class="tvBtns"><button id="bSound">🔊</button><button id="bFull">⛶</button><button id="bNew">Nuova partita</button></div>
+  </aside>
+</div>
+
+<div id="lobby" class="overlay">
+  <div class="lobIn">
+    <div class="lobL">
+      <div class="logoTxt creep big">COD<span class="sk">💀</span>GNOPOLY</div>
+      <div class="tag">LA BASSA NON PERDONA</div>
+      <ol class="how">
+        <li>Inquadra il <b>QR</b> col telefono</li>
+        <li>Scegli nome e pedina</li>
+        <li>Quando tocca a te, <b>lancia i dadi dal telefono</b></li>
+      </ol>
+      <div id="lobPlayers"></div>
+      <button id="bStart" disabled>SERVONO ALMENO 2 GIOCATORI</button>
+      <div class="mutl" id="lobNet">Collegamento in corso…</div>
+    </div>
+    <div class="lobR">
+      <div id="qrBig"></div>
+      <div class="mutl">CODICE TAVOLO</div>
+      <div id="roomBig" class="room big"></div>
+      <div id="joinUrl" class="mutl small"></div>
+    </div>
+  </div>
+</div>
+
+<div id="resume" class="overlay hidden">
+  <div class="dlg"><div class="creep dlgT">Partita in sospeso</div><p>C'è una partita non finita su questa TV.</p>
+    <button id="bResume">RIPRENDI</button><button id="bFresh" class="ghost">NUOVA PARTITA</button></div>
+</div>
+
+<div id="winner" class="overlay hidden"><div class="dlg wide"><div id="winIn"></div><button id="bRematch">RIVINCITA</button></div></div>
+<div id="bigFx" class="hidden"></div>
+
+<script src="vendor/mqtt.min.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="common.js"></script>
+<script src="net.js"></script>
+<script src="tv.js"></script>
+</body>
+</html>
