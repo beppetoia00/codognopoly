@@ -132,7 +132,7 @@
     b.classList.remove('hidden');
     b.innerHTML = `🤝 <b>${U.esc(S.players[tr.from].name)}</b> offre <i>${U.esc(side(tr.g))}</i> a <b>${U.esc(S.players[tr.to].name)}</b> in cambio di <i>${U.esc(side(tr.r))}</i>`;
   }
-  function renderLog() { $('#log').innerHTML = S.log.slice(-9).map((l) => `<div>${U.esc(l)}</div>`).join(''); }
+  function renderLog() { $('#log').innerHTML = S.log.slice(-7).map((l) => `<div>${U.esc(l)}</div>`).join(''); }
   function renderLobby() {
     const lob = $('#lobby');
     lob.classList.toggle('hidden', S.phase !== 'lobby');
