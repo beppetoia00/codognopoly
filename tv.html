@@ -10,7 +10,9 @@
 </head>
 <body>
 <div id="app">
+ <div id="cam">
   <div id="board">
+    <i class="table"></i><i class="slab sh"></i><i class="slab s"></i><i class="slab e"></i><i class="slab w"></i>
     <div id="center">
       <aside id="left">
         <div class="sideTitle">GIOCATORI</div>
@@ -18,12 +20,11 @@
       </aside>
       <div id="mid">
         <div id="logo"><div class="logoTxt creep">COD<span class="sk">💀</span>GNOPOLY</div><div class="tag">LA BASSA NON PERDONA</div></div>
-        <div id="diceBox"><div id="diceSum"></div></div>
+        <div class="diceGap"></div>
         <div id="status"></div>
         <div id="auction" class="hidden"></div>
         <div class="deck imp"><span>💥</span><b>IMPREVISTI</b></div>
         <div class="deck voc"><span>🗣️</span><b>VOCI DI PAESE</b></div>
-        <div id="banner"></div>
       </div>
       <aside id="right">
         <div class="joinBox"><div id="qrSmall"></div><div><div class="mutl">ENTRA COL TELEFONO</div><div id="roomSmall" class="room"></div><div id="net" class="mutl"></div></div></div>
@@ -31,14 +32,22 @@
         <div id="tradeBox" class="hidden"></div>
         <div class="sideTitle">CRONACA NERA</div>
         <div id="log"></div>
-        <div class="tvBtns"><button id="bMusic" title="Musica">🎵</button><button id="bSound" title="Effetti sonori">🔊</button><input id="vol" type="range" min="0" max="100" title="Volume"><button id="bFull" title="Schermo intero">⛶</button><button id="bNew">Nuova partita</button></div>
+        <div class="tvBtns"><button id="bMusic" title="Musica">🎵</button><button id="bSound" title="Effetti sonori">🔊</button><button id="bVoice" title="Voce dell'annunciatore">🗣️</button><input id="vol" type="range" min="0" max="100" title="Volume"><button id="b3d" title="Vista 3D / vista piatta">3D</button><button id="bFull" title="Schermo intero">⛶</button><button id="bNew">Nuova partita</button></div>
       </aside>
-      <div id="site" class="hidden"></div>
-      <div id="cardBox" class="hidden"><div class="cardIn"><div class="cardDeck"></div><div class="cardTxt"></div><div class="cardWho"></div></div></div>
     </div>
+    <div id="diceBox"><div id="diceSum"></div></div>
+    <div id="builds"></div>
     <div id="tokens"></div>
     <div id="fxLayer"></div>
   </div>
+ </div>
+ <div id="hud">
+    <div id="hudPl"></div>
+    <div id="banner"></div>
+    <div id="site" class="hidden"></div>
+    <div id="cardBox" class="hidden"><div class="cardBack"></div><div class="cardIn"><div class="cardDeck"></div><div class="cardTxt"></div><div class="cardWho"></div><div class="cardChar"></div></div></div>
+    <div id="hudFx"></div>
+ </div>
 </div>
 
 <div id="lobby" class="overlay">
@@ -76,6 +85,7 @@
 <script src="vendor/mqtt.min.js"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="data.js"></script>
+<script src="img/manifest.js"></script>
 <script src="engine.js"></script>
 <script src="common.js"></script>
 <script src="net.js"></script>

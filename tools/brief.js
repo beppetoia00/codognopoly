@@ -32,7 +32,7 @@ const IDEA = {
   25: 'Carrello della spesa con una ruota storta che se ne va per conto suo.',
   26: 'Strisce pedonali con una sagoma di gesso disegnata sopra.',
   28: 'Valigia di cartone sul molo e transatlantico in partenza verso l\'America.',
-  29: 'Tavola con tovaglia a quadri, piatto di cotechino fumante e termometro che segna 40 gradi.',
+  29: 'Pizzeria di paese col forno a legna acceso e il tramonto dietro al tetto; sulla porta Tony il pizzaiolo con una pizza enorme sulla pala. Insegna vuota (niente scritte).',
   30: 'Auto di pattuglia generica (nessuno stemma reale), paletta alzata e torcia puntata in faccia. (È la casella «vai in prigione».)',
   31: 'Via elegante con vetrine; i manichini ti seguono con lo sguardo e ti giudicano.',
   32: 'Telecamera della ZTL con un grande occhio al posto dell\'obiettivo e flash che scatta.',
@@ -96,7 +96,7 @@ Sottotitolo: *La Bassa non perdona*.
 | Illustrazioni delle caselle | ${nImg} | PNG trasparente 1024×1024 | \`caselle/NN-nome.png\` (vedi tabella) |
 | Caselle carta (Imprevisto, Voci di Paese) | 2 | PNG trasparente 1024×1024 | \`caselle/carta-imprevisto.png\`, \`caselle/carta-voci.png\` |
 | Dorso dei due mazzi | 2 | PNG 1536×1024 | \`carte/dorso-imprevisti.png\`, \`carte/dorso-voci.png\` |
-| Personaggi delle carte | 3 | PNG trasparente 1024×1024 | \`carte/soffiatore.png\`, \`carte/bestemmiatore.png\`, \`carte/re-della-panchina.png\` |
+| Personaggi delle carte | 4 | PNG trasparente 1024×1024 | \`carte/soffiatore.png\`, \`carte/bestemmiatore.png\`, \`carte/re-della-panchina.png\`, \`carte/tony.png\` |
 | Pedine | ${D.tokens.length} | PNG trasparente 1024×1024 | \`pedine/NN-nome.png\` |
 | Moneta «Rene» | 1 | PNG trasparente 1024×1024 | \`moneta-rene.png\` |
 | Casetta abusiva, ecomostro, gru | 3 | PNG trasparente 1024×1024 | \`edifici/casetta.png\`, \`edifici/ecomostro.png\`, \`edifici/gru.png\` |
@@ -140,16 +140,17 @@ Il prezzo è in reni. La colonna «Battuta» è il testo che compare nel gioco: 
 ${rows}
 ## 6. Carte
 
-Due mazzi da ${D.cards.imp.length} carte. I testi li mette il gioco: servono **i due dorsi**, **le due icone-casella** e **i tre personaggi**.
+Due mazzi da ${D.cards.imp.length} carte. I testi li mette il gioco: servono **i due dorsi**, **le due icone-casella** e **i quattro personaggi**.
 
 - **Imprevisti** (rosso): dorso con un fulmine, un gatto nero e un punto esclamativo. Icona-casella: esplosione da fumetto.
 - **Voci di Paese** (verde acido): dorso con una tendina scostata e un occhio che spia, bocche che sussurrano. Icona-casella: megafono o bocca che parla all'orecchio.
 
-### I tre personaggi
+### I quattro personaggi
 
 - **La Signora del Soffiatore**: signora anziana di fantasia, foulard in testa e grembiule, con un soffiatore da giardino enorme puntato come un bazooka; foglie che volano ovunque. Espressione determinatissima.
 - **Giovanni Mastronardo, il Bestemmiatore**: personaggio di fantasia, omone di paese con baffi e coppola, bocca spalancata; dalla bocca esce una nuvola da fumetto piena di \`#@%&!\`, fulmini, teschietti e un «BIP!». Simpatico, non minaccioso. Nessuna parola vera.
 - **Il Re della Panchina**: figura regale di fantasia seduta su una panchina come su un trono, corona di latta, coperta portata come un mantello, cappello con le monete ai piedi. Sguardo saggio e sornione: è un re, va disegnato con dignità.
+- **Tony il pizzaiolo** (Pizzeria Il Tramontino): omone bonario e sorridente, barba e capelli bianchi che si uniscono in un'unica nuvola intorno alla faccia, grembiule infarinato con qualche macchia di pomodoro; lancia in aria un disco di pasta. Caricatura affettuosa, da disegnare con simpatia.
 
 ### Testi delle carte (solo per capire il tono)
 

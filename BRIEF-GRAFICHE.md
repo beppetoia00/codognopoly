@@ -35,7 +35,7 @@ Sottotitolo: *La Bassa non perdona*.
 | Illustrazioni delle caselle | 34 | PNG trasparente 1024×1024 | `caselle/NN-nome.png` (vedi tabella) |
 | Caselle carta (Imprevisto, Voci di Paese) | 2 | PNG trasparente 1024×1024 | `caselle/carta-imprevisto.png`, `caselle/carta-voci.png` |
 | Dorso dei due mazzi | 2 | PNG 1536×1024 | `carte/dorso-imprevisti.png`, `carte/dorso-voci.png` |
-| Personaggi delle carte | 3 | PNG trasparente 1024×1024 | `carte/soffiatore.png`, `carte/bestemmiatore.png`, `carte/re-della-panchina.png` |
+| Personaggi delle carte | 4 | PNG trasparente 1024×1024 | `carte/soffiatore.png`, `carte/bestemmiatore.png`, `carte/re-della-panchina.png`, `carte/tony.png` |
 | Pedine | 10 | PNG trasparente 1024×1024 | `pedine/NN-nome.png` |
 | Moneta «Rene» | 1 | PNG trasparente 1024×1024 | `moneta-rene.png` |
 | Casetta abusiva, ecomostro, gru | 3 | PNG trasparente 1024×1024 | `edifici/casetta.png`, `edifici/ecomostro.png`, `edifici/gru.png` |
@@ -112,7 +112,7 @@ Il prezzo è in reni. La colonna «Battuta» è il testo che compare nel gioco: 
 | 26 | **Viale Gandolfi** | Via | Il Passeggio · #ffee58 | 260 | «Strisce pedonali puramente decorative. Come i fiori che ti portano dopo.» | Strisce pedonali con una sagoma di gesso disegnata sopra. | `caselle/26-viale-gandolfi.png` |
 | 27 | **Imprevisto** | Carta | — | — | — | Vedi «Carte»: una sola immagine per tutte e 3 le caselle Imprevisto. | `caselle/carta-imprevisto.png` |
 | 28 | **Via Cabrini** | Via | Il Passeggio · #ffee58 | 280 | «Santa Cabrini è partita da qui per l'America. Un motivo ci sarà.» | Valigia di cartone sul molo e transatlantico in partenza verso l'America. | `caselle/28-via-cabrini.png` |
-| 29 | **Trattoria della Bassa** | Bar / trattoria | — | 150 | «Cotechino a luglio. Il cardiologo ringrazia, le pompe funebri pure.» | Tavola con tovaglia a quadri, piatto di cotechino fumante e termometro che segna 40 gradi. | `caselle/29-trattoria-della-bassa.png` |
+| 29 | **Pizzeria Il Tramontino** | Bar / trattoria | — | 150 | «Tony impasta, inforna e ti guarda finché non finisci anche il cornicione. Si esce rotolando.» | Pizzeria di paese col forno a legna acceso e il tramonto dietro al tetto; sulla porta Tony il pizzaiolo con una pizza enorme sulla pala. Insegna vuota (niente scritte). | `caselle/29-pizzeria-il-tramontino.png` |
 | 30 | **POSTO DI BLOCCO** | Vai in prigione (angolo) | — | — | ««Dove sta andando?» Dritto in Zona Rossa.» | Auto di pattuglia generica (nessuno stemma reale), paletta alzata e torcia puntata in faccia. (È la casella «vai in prigione».) | `caselle/30-posto-di-blocco.png` |
 | 31 | **Via Vittorio Emanuele** | Via | Il Centro · #5fd68a | 300 | «Passeggio, vetrine e sguardi che ti giudicano.» | Via elegante con vetrine; i manichini ti seguono con lo sguardo e ti giudicano. | `caselle/31-via-vittorio-emanuele.png` |
 | 32 | **Via Roma** | Via | Il Centro · #5fd68a | 300 | «ZTL: la telecamera ti ha già visto.» | Telecamera della ZTL con un grande occhio al posto dell'obiettivo e flash che scatta. | `caselle/32-via-roma.png` |
@@ -126,16 +126,17 @@ Il prezzo è in reni. La colonna «Battuta» è il testo che compare nel gioco: 
 
 ## 6. Carte
 
-Due mazzi da 26 carte. I testi li mette il gioco: servono **i due dorsi**, **le due icone-casella** e **i tre personaggi**.
+Due mazzi da 38 carte. I testi li mette il gioco: servono **i due dorsi**, **le due icone-casella** e **i quattro personaggi**.
 
 - **Imprevisti** (rosso): dorso con un fulmine, un gatto nero e un punto esclamativo. Icona-casella: esplosione da fumetto.
 - **Voci di Paese** (verde acido): dorso con una tendina scostata e un occhio che spia, bocche che sussurrano. Icona-casella: megafono o bocca che parla all'orecchio.
 
-### I tre personaggi
+### I quattro personaggi
 
 - **La Signora del Soffiatore**: signora anziana di fantasia, foulard in testa e grembiule, con un soffiatore da giardino enorme puntato come un bazooka; foglie che volano ovunque. Espressione determinatissima.
 - **Giovanni Mastronardo, il Bestemmiatore**: personaggio di fantasia, omone di paese con baffi e coppola, bocca spalancata; dalla bocca esce una nuvola da fumetto piena di `#@%&!`, fulmini, teschietti e un «BIP!». Simpatico, non minaccioso. Nessuna parola vera.
 - **Il Re della Panchina**: figura regale di fantasia seduta su una panchina come su un trono, corona di latta, coperta portata come un mantello, cappello con le monete ai piedi. Sguardo saggio e sornione: è un re, va disegnato con dignità.
+- **Tony il pizzaiolo** (Pizzeria Il Tramontino): omone bonario e sorridente, barba e capelli bianchi che si uniscono in un'unica nuvola intorno alla faccia, grembiule infarinato con qualche macchia di pomodoro; lancia in aria un disco di pasta. Caricatura affettuosa, da disegnare con simpatia.
 
 ### Testi delle carte (solo per capire il tono)
 
@@ -167,6 +168,18 @@ Due mazzi da 26 carte. I testi li mette il gioco: servono **i due dorsi**, **le 
 24. Gratta e Vinci comprato con la pensione della nonna: o vinci 200 reni o ne perdi 100. Lei intanto cena a pane e cipolla.
 25. Ti svegli in una vasca piena di ghiaccio all'Ospedale Civico. Ti manca un rene, ma sul comodino ce ne sono 250. Affarone.
 26. Sbagli funerale: piangi per un'ora uno sconosciuto in prima fila. Per l'imbarazzo lasci 60 reni alla vedova.
+27. Tony del Tramontino ti vede sciupato: «Tu non mangi abbastanza». Ti siede di peso e non ti alzi finché non finisci una pizza grande come un tombino. Vai alla Pizzeria Il Tramontino.
+28. Tony sbaglia le dosi e sforna una pizza da un metro e mezzo: non passa dalla porta. La mangiate sul marciapiede: TUTTI pagano 20 reni alla romana, e la mancia finisce nel cappello del Re.
+29. Parcheggi il SUV sul posto disabili «solo cinque minuti». Torni dopo due ore: il carro attrezzi se l'è portato via e un signore in carrozzina ti saluta col dito medio. Paghi 120 reni. Te li meriti tutti, stronzo.
+30. La Finanza scopre il falso cieco del paese: guidava il motorino e arbitrava a calcetto. Purtroppo sei tu. Vai in Zona Rossa, e stavolta la strada la trovi benissimo.
+31. Il Comune rifà il marciapiede e si dimentica lo scivolo. Di nuovo. Per la figura di merda TUTTI pagano 25 reni di multa europea, che finiscono nel cappello del Re.
+32. Tuo nonno muore durante l'ora d'aria con la badante. Se n'è andato col sorriso e col conto vuoto: paghi 90 reni di funerale. La bara non si chiudeva.
+33. Ti beccano a pisciare contro il monumento ai Caduti alle tre di notte. I Caduti non possono reagire, i vigili sì: 80 reni di multa.
+34. Vendi su internet le foto dei tuoi piedi. Qualcuno le compra davvero: incassi 150 reni e perdi il rispetto di tua madre.
+35. Al funerale dello zio ti scappa da ridere, poi una scoreggia, poi da ridere di nuovo. Paghi 20 reni a ogni giocatore per comprarti il loro silenzio.
+36. Il dottore guarda le analisi, guarda te, riguarda le analisi e chiede: «Ha già fatto testamento?». Dallo spavento scappi a caso per il paese, cagandoti addosso.
+37. Scopri che il «massaggio thailandese» dietro la stazione non era thailandese e nemmeno un massaggio. Paghi 80 reni e non ne parli mai più. Mai.
+38. Il cinema parrocchiale proietta per sbaglio il filmino che avevi sul telefono. Sala piena, c'era anche tua suocera. TUTTI al Cimitero: tu dalla vergogna, gli altri dal ridere.
 
 **Voci di Paese**
 
@@ -196,6 +209,18 @@ Due mazzi da 26 carte. I testi li mette il gioco: servono **i due dorsi**, **le 
 24. Il medico ti dà sei mesi di vita. Poi guarda meglio: era la cartella di un altro. Per festeggiare paghi 15 reni a ogni giocatore.
 25. Tuo cugino apre un'impresa di pompe funebri e ti fa socio: «è l'unico settore dove il cliente non reclama». Incassi 110 reni.
 26. Scambio di culle scoperto dopo quarant'anni: non sei chi credevi di essere. Ti scambi di posto con un altro giocatore, e pure di madre.
+27. Tony il pizzaiolo ti abbraccia per salutarti: sparisci per dieci secondi dentro la barba. Quando riemergi hai in tasca 80 reni e un trancio di margherita.
+28. Al Tramontino Tony ti dice «offre la casa». Poi scopri che la casa eri tu: paghi 15 reni di pizza a ogni giocatore.
+29. In paese si sa che hai il pass disabili della nonna sul cruscotto. La nonna è morta nel 2011. Paghi 100 reni di multa e passi per quello che sei: una merda.
+30. Scoppia lo scandalo dei falsi invalidi: il medico compiacente eri tu. Paghi il 10% dei tuoi reni e ti radiano pure dalla bocciofila.
+31. La vedova del terzo piano ha «consolato» mezzo paese. Tu eri nell'altra metà, quella che paga: 15 reni a ogni giocatore perché non lo sappia tua moglie.
+32. Si viene a sapere che al bar ti chiamano «Tre Secondi». Non c'entra il calcio. Dalla vergogna ti scambi di posto con un altro giocatore.
+33. Tua zia muore e ti lascia tutto. «Tutto» sono quattordici gatti, un rosario e una proprietà: erediti una casella libera a caso. I gatti te li tieni.
+34. Il prete dal pulpito fa i nomi di chi non ha dato l'offerta. Il tuo lo dice due volte, scandendo. Paghi 60 reni e ti becchi pure la penitenza.
+35. Il becchino ha sbagliato buca: tuo nonno riposa da tre anni abbracciato all'amante di tuo padre. Per il danno morale incassi 140 reni. La nonna vuole i nomi.
+36. Gira voce che tu sia morto. Nessuno ha pianto, due hanno brindato e uno si è già preso il tuo parcheggio. Per dispetto resusciti: incassi 20 reni da ogni giocatore.
+37. L'ASL sbaglia indirizzo: adesso tutto il condominio sa delle tue emorroidi. TUTTI pagano 15 reni per regalarti la ciambella, e il resto finisce nel cappello del Re.
+38. Ti scappa il messaggio sbagliato nel gruppo della parrocchia. Con foto. Il più ricco del tavolo versa 100 reni al più povero: tu paghi in dignità, che tanto era finita.
 
 ## 7. Pedine
 

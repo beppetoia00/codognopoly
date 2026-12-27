@@ -19,6 +19,7 @@
   const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); };
   const vib = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { /* no */ } };
   const locked = () => waiting || Date.now() < lockUntil;
+  let viewKey = '', enterT = 0, wasMine = false;
   function send(a) {
     if (!net) return;
     net.pub('a', { k, aid: U.rid(10), a });
@@ -80,7 +81,7 @@
       rows = `<tr class="${n === 1 ? 'now' : ''}"><td>Con 1 locale</td><td>4 × dadi</td></tr><tr class="${n === 2 ? 'now' : ''}"><td>Con 2 locali</td><td>10 × dadi</td></tr>`;
     }
     rows += `<tr><td>Valore ipoteca</td><td>${U.M(sp.price / 2)}</td></tr>`;
-    return `<div class="deed"><div class="dh" style="background:${hc}"><small>${U.esc(head)}</small>${U.esc(sp.n)}</div><div class="db"><div class="dq">«${U.esc(sp.d)}»</div><table>${rows}</table></div></div>`;
+    return `<div class="deed"><div class="dh" style="background:${hc}"><small>${U.esc(head)}</small>${U.esc(sp.n)}</div><div class="db">${U.IMG.cell[pos] ? U.pic(U.IMG.cell[pos], 'dart') : ''}<div class="dq">«${U.esc(sp.d)}»</div><table>${rows}</table></div></div>`;
   }
   function tradeSide(x) {
     const a = [x.cash ? `${U.fmt(x.cash)} reni` : '', ...x.props.map((i) => D.spaces[i].n), x.cards ? `${x.cards} autocertificazion${x.cards > 1 ? 'i' : 'e'}` : ''].filter(Boolean);
@@ -112,7 +113,7 @@
     const pl = S.players[me]; let h = '';
     if (S.phase === 'lobby') {
       h += `<div class="box"><div class="turnMsg">Sei al tavolo! 🪑<small>Guarda la TV. Tavolo <b>${room}</b> · ${S.players.length} giocator${S.players.length === 1 ? 'e' : 'i'}</small></div></div>`;
-      h += `<div class="box"><h3>Cambia pedina</h3><div id="tokPick">${D.tokens.map((t, i) => `<button data-a="settok" data-tok="${i}" class="${pl.tok === i ? 'on' : (S.players.some((x) => x.tok === i) ? 'taken' : '')}">${t.e}</button>`).join('')}</div><div class="mut" style="text-align:center;margin-top:8px">${U.esc(D.tokens[pl.tok].n)}</div></div>`;
+      h += `<div class="box"><h3>Cambia pedina</h3><div id="tokPick">${D.tokens.map((t, i) => `<button data-a="settok" data-tok="${i}" class="${pl.tok === i ? 'on' : (S.players.some((x) => x.tok === i) ? 'taken' : '')}">${U.tokE(i)}</button>`).join('')}</div><div class="mut" style="text-align:center;margin-top:8px">${U.esc(D.tokens[pl.tok].n)}</div></div>`;
       if (me === 0) h += B('start', S.players.length < 2 ? 'SERVONO ALMENO 2 GIOCATORI' : 'INIZIA LA PARTITA', 'big', '', S.players.length < 2);
       else h += `<div class="wait">Il capotavola (${U.esc(S.players[0].name)}) fa partire la partita…</div>`;
       return h;
@@ -128,7 +129,7 @@
     if (S.sub === 'auction' && S.auction) return h + auctionBox();
     const cur = S.players[S.turn];
     if (S.turn !== me) {
-      h += `<div class="box"><div class="turnMsg">Tocca a ${U.tokE(cur.tok)} ${U.esc(cur.name)}<small>Tu sei su: ${U.esc(D.spaces[pl.pos].n)}${pl.jail ? ' (in quarantena)' : ''}</small></div></div>`;
+      h += `<div class="box"><div class="turnMsg">Tocca a ${U.tokE(cur.tok)} ${U.esc(cur.name)}<small>Tu sei su: ${U.esc(D.spaces[pl.pos].n)}${pl.jail ? ' (in quarantena)' : ''}</small></div>${U.IMG.cell[pl.pos] ? U.pic(U.IMG.cell[pl.pos], 'hereArt') : ''}</div>`;
       h += cardBox();
       h += `<div class="mut" style="text-align:center">Intanto puoi costruire o proporre scambi dalle schede qui sotto.</div>`;
       return h;
@@ -239,9 +240,9 @@
     $('#join').classList.add('hidden'); $('#game').classList.remove('hidden');
     const pl = S.players[me];
     document.querySelector('header').style.setProperty('--pc', pl.color);
-    $('#hTok').textContent = pl.out ? '⚰️' : U.tokE(pl.tok); $('#hName').textContent = pl.name;
+    $('#hTok').innerHTML = pl.out ? '⚰️' : U.tokE(pl.tok); $('#hName').textContent = pl.name;
     const hc = $('#hCash'); hc.innerHTML = U.M(pl.cash);
-    if (lastCash != null && lastCash !== pl.cash) { hc.classList.add('bump'); hc.style.color = pl.cash > lastCash ? 'var(--acid)' : '#ff6b81'; setTimeout(() => { hc.classList.remove('bump'); hc.style.color = ''; }, 600); }
+    if (lastCash != null && lastCash !== pl.cash) { const dl = document.createElement('i'), up = pl.cash > lastCash; dl.className = 'delta ' + (up ? 'up' : 'dn'); dl.textContent = (up ? '+' : '−') + U.fmt(Math.abs(pl.cash - lastCash)); document.querySelector('header').appendChild(dl); setTimeout(() => dl.remove(), 1500); hc.classList.add('bump'); hc.style.color = pl.cash > lastCash ? 'var(--acid)' : '#ff6b81'; setTimeout(() => { hc.classList.remove('bump'); hc.style.color = ''; }, 600); }
     lastCash = pl.cash;
     $('#others').innerHTML = S.players.map((p, i) => i === me ? '' : `<div class="o${i === S.turn && S.phase === 'play' ? ' cur' : ''}${p.out ? ' out' : ''}" style="--pc:${p.color}">${p.out ? '⚰️' : U.tokE(p.tok)} ${U.esc(p.name)} · ${U.fmt(p.cash)}</div>`).join('');
     document.querySelectorAll('nav button').forEach((b) => {
@@ -254,15 +255,22 @@
       const st = v.scrollTop;
       v.innerHTML = tab === 'game' ? vGame() : tab === 'props' ? vProps() : tab === 'trade' ? vTrade() : vMenu();
       v.scrollTop = st;
+      // le schede entrano con un'animazione solo quando cambia la situazione, non a ogni aggiornamento
+      const key = [tab, S.phase, S.turn, S.sub, S.card ? S.card.deck + S.card.i : '', pl.pos, locked() ? 1 : 0].join('|');
+      if (key !== viewKey) { viewKey = key; v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter'); clearTimeout(enterT); enterT = setTimeout(() => v.classList.remove('enter'), 700); }
       const dz = $('#pDice'); if (dz) { dz.appendChild(pd[0]); dz.appendChild(pd[1]); }
     }
     renderSheet();
+    const mineNow = S.phase === 'play' && S.turn === me && S.sub === 'roll' && !pl.out && !locked();
+    document.querySelector('header').classList.toggle('myTurn', mineNow);
+    if (mineNow && !wasMine) { const fl = document.createElement('div'); fl.id = 'myFlash'; fl.innerHTML = `<b>${S.again ? 'DOPPIO!' : 'TOCCA A TE!'}</b><span>🎲</span>`; document.body.appendChild(fl); setTimeout(() => fl.remove(), 1300); }
+    wasMine = mineNow;
   }
   function renderJoin() {
     $('#game').classList.add('hidden'); $('#join').classList.remove('hidden');
     const used = S.players.map((x) => x.tok);
     if (pickTok < 0 || used.includes(pickTok)) pickTok = D.tokens.findIndex((x, i) => !used.includes(i));
-    $('#tokPick').innerHTML = D.tokens.map((t, i) => `<button data-tok="${i}" class="${i === pickTok ? 'on' : (used.includes(i) ? 'taken' : '')}">${t.e}</button>`).join('');
+    $('#tokPick').innerHTML = D.tokens.map((t, i) => `<button data-tok="${i}" class="${i === pickTok ? 'on' : (used.includes(i) ? 'taken' : '')}">${U.tokE(i)}</button>`).join('');
     const open = S.phase === 'lobby' && S.players.length < D.MAX_PLAYERS;
     $('#joinForm').classList.toggle('hidden', !open);
     if (LOCAL && open && !autoJoined && net) { autoJoined = true; net.pub('a', { k, aid: U.rid(10), a: { t: 'join', name: LOCAL.name, tok: (+LOCAL.id || 0) + 1 } }); }
@@ -328,6 +336,7 @@
     } catch (e) { $('#joinMsg').textContent = 'Non riesco a collegarmi. Controlla internet e ricarica.'; }
   }
   // Nell'anteprima i telefoni stanno zitti: l'audio lo fa il tabellone.
+  if (U.IMG.logo) { const j = $('#join'); j.querySelectorAll('.logoTxt, .tag').forEach((e) => e.remove()); j.insertAdjacentHTML('afterbegin', U.pic(U.IMG.logo, 'joinLogo')); }
   if (!LOCAL) ['pointerdown', 'keydown'].forEach((ev) => document.addEventListener(ev, () => Snd.init(), { passive: true }));
   U.wakeLock(); start();
   window.__ph = { get S() { return S; }, get me() { return me; } };

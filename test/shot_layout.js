@@ -15,7 +15,9 @@ const N = +(process.argv[2] || 8), W = +(process.argv[3] || 1920), H = +(process
     S.players.forEach((p, i) => { p.pos = [0, 0, 0, 10, 13, 13, 24, 24][i]; p.cash = 1500 - i * 137; }); if (S.players[3]) S.players[3].jail = 1; S.pot = 350;
     S.trade = { from: 0, to: 1, g: { cash: 100, props: [1], cards: 0 }, r: { cash: 0, props: [5], cards: 0 } };
     window.__tv.renderAll(); });
-  await tv.waitForTimeout(600);
+  await tv.waitForTimeout(2600);
+  await tv.screenshot({ path: SH + `near_${N}_${W}.png` });
+  await tv.evaluate(() => window.__tv.camOver(0)); await tv.waitForTimeout(500);
   await tv.screenshot({ path: SH + `layout_${N}_${W}.png` });
   const over = await tv.evaluate(() => [...document.querySelectorAll('.cell')].map((c, i) => { const b = c.querySelector('.bd'); return b && (b.scrollHeight > b.clientHeight + 2 || b.scrollWidth > b.clientWidth + 2) ? i + ':' + c.querySelector('.nm').textContent : null; }).filter(Boolean));
   const side = await tv.evaluate(() => ['#players', '#right'].map((q) => { const e = document.querySelector(q); return q + ' ' + e.scrollHeight + '/' + e.clientHeight; }));

@@ -29,3 +29,8 @@ button { font-family: inherit; cursor: pointer; }
 .die .f2 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
 .die.shake { animation: dshake 1.5s ease-out; }
 @keyframes dshake { 0% { transform: translateY(0) scale(1); } 15% { transform: translateY(-45%) scale(1.15); } 35% { transform: translateY(10%) scale(.95); } 55% { transform: translateY(-18%) scale(1.05); } 75% { transform: translateY(4%); } 100% { transform: translateY(0) scale(1); } }
+
+/* grafiche illustrate */
+img.tki { height: 1.25em; width: auto; vertical-align: -.28em; filter: drop-shadow(0 .04em .06em #000); }
+img.rn.rni { background: none; width: .95em; height: .95em; object-fit: contain; vertical-align: -.14em; }
+img.hsi { height: 1.1em; width: auto; vertical-align: -.2em; }

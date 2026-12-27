@@ -3,7 +3,10 @@
   const D = root.CDATA;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = (n) => Math.round(n).toLocaleString('it-IT');
-  const M = (n) => `<span class="mon">${fmt(n)}<i class="rn"></i></span>`;
+  // Grafiche illustrate (img/manifest.js): dove un'immagine manca resta l'emoji.
+  const IMG = Object.assign({ cell: {}, tok: [], char: {}, cardCell: {}, back: {} }, root.CIMG || {});
+  const pic = (src, cls) => `<img class="${cls}" src="${src}" alt="" draggable="false">`;
+  const M = (n) => `<span class="mon">${fmt(n)}${IMG.coin ? pic(IMG.coin, 'rn rni') : '<i class="rn"></i>'}</span>`;
   function pubId(k) { let h = 5381; for (let i = 0; i < k.length; i++) h = ((h << 5) + h + k.charCodeAt(i)) >>> 0; return h.toString(36); }
   const rid = (n) => { const c = 'abcdefghijkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < n; i++) s += c[Math.floor(Math.random() * c.length)]; return s; };
   const $ = (q, el) => (el || document).querySelector(q);
@@ -139,11 +142,47 @@
     const req = () => { try { if (navigator.wakeLock) navigator.wakeLock.request('screen').catch(() => {}); } catch (e) { /* non supportato */ } };
     req(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') req(); });
   }
-  const tokE = (i) => D.tokens[i] ? D.tokens[i].e : '❓';
+  // Attenzione: può essere HTML (immagine della pedina), va messo con innerHTML.
+  const tokE = (i) => IMG.tok[i] ? pic(IMG.tok[i], 'tki') : (D.tokens[i] ? D.tokens[i].e : '❓');
+  /* La voce: un annunciatore legge in italiano con la sintesi vocale del browser. Senza una voce italiana sul dispositivo, tace. */
+  const Voice = {
+    on: store.get('cdp_voice', '1') === '1', _emo: null,
+    ok() { return typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined'; },
+    // undefined = elenco delle voci non ancora pronto (si prova lo stesso, in italiano); null = nessuna voce italiana
+    pick() {
+      const all = speechSynthesis.getVoices(); if (!all.length) return undefined;
+      const it = all.filter((v) => /^it([-_]|$)/i.test(v.lang || '')); if (!it.length) return null;
+      const pref = ['google', 'isabella', 'elsa', 'diego', 'alice', 'federica', 'luca', 'cosimo'], rank = (v) => { const k = pref.findIndex((n) => v.name.toLowerCase().includes(n)); return k < 0 ? 99 : k; };
+      return it.sort((a, b) => rank(a) - rank(b))[0];
+    },
+    has() { return this.ok() && this.pick() !== null; },
+    setOn(on) { this.on = !!on; store.set('cdp_voice', on ? '1' : '0'); if (!on && this.ok()) speechSynthesis.cancel(); },
+    clean(t) {
+      if (this._emo == null) { try { this._emo = new RegExp('[\\p{Extended_Pictographic}\\uFE0F\\u200D]', 'gu'); } catch (e) { this._emo = false; } }
+      let s = String(t).replace(/<[^>]+>/g, ' '); if (this._emo) s = s.replace(this._emo, ' ');
+      return s.replace(/[«»"*_]/g, ' ').replace(/−/g, ' meno ').replace(/\s+/g, ' ').trim();
+    },
+    // o.pri: interrompe quello che si sta dicendo; senza, la frase si accoda (al massimo una in attesa, le altre si perdono)
+    say(text, o) {
+      o = o || {}; if (!this.on || !this.ok() || !Snd.ready()) return false;
+      try {
+        const ss = speechSynthesis, v = this.pick(); if (v === null) return false;
+        if (o.pri) ss.cancel(); else if (ss.speaking && ss.pending) return false;
+        const parts = (Array.isArray(text) ? text : [text]).map((x) => typeof x === 'string' ? { x } : x); let len = 0;
+        parts.forEach((part) => {
+          const x = this.clean(part.x); if (!x) return; const u = new SpeechSynthesisUtterance(x); len += x.length;
+          u.lang = 'it-IT'; if (v) u.voice = v; u.rate = part.rate || o.rate || 1.08; u.pitch = part.pitch || o.pitch || 1; u.volume = Math.max(0.05, Math.min(1, Snd.vol * 1.2));
+          ss.speak(u);
+        });
+        if (ss.paused) ss.resume(); if (len) Snd.duck(500 + len * 62);
+        return len > 0;
+      } catch (e) { return false; }
+    },
+  };
   const cardText = (deck, i) => D.cards[deck][i].x;
   const deckName = (deck) => deck === 'imp' ? 'IMPREVISTO' : 'VOCI DI PAESE';
   const spIcon = (sp) => sp.e || ({ super: '🛒', bar: '🍷', card: sp.deck === 'imp' ? '💥' : '🗣️' }[sp.t] || '');
-  const houseStr = (h) => h >= 5 ? '🏭' : '🏠'.repeat(h);
+  const houseStr = (h) => h >= 5 ? (IMG.eco ? pic(IMG.eco, 'hsi') : '🏭') : (IMG.house ? pic(IMG.house, 'hsi') : '🏠').repeat(h);
 
-  root.CU = { esc, fmt, M, pubId, rid, $, sleep, makeDie, setDie, Snd, wakeLock, tokE, cardText, deckName, spIcon, houseStr };
+  root.CU = { esc, fmt, M, pubId, rid, $, sleep, makeDie, setDie, Snd, Voice, wakeLock, tokE, IMG, pic, cardText, deckName, spIcon, houseStr };
 })(window);
