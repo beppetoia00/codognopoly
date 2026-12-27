@@ -30,6 +30,7 @@ for (let g = 0; g < 400; g++) {
       case 'buy': r = E.apply(s, c2, { t: rng() < 0.75 ? 'buy' : 'pass' }, now, rng); if (!r.ok) { r = E.apply(s, c2, { t: 'pass' }, now, rng); if (!r.ok) throw new Error('pass'); } if (s.sub === 'auction') stats.auctions++; break;
       case 'auction': { const a = s.auction; const p = pick(E.active(s)); const x = rng();
         if (x < 0.5) E.apply(s, p, { t: 'bid', amt: a.bid + pick([10, 50, 100]) }, now, rng); else if (x < 0.8) E.apply(s, p, { t: 'apass' }, now, rng); else { now += 20000; E.apply(s, -1, { t: 'tick' }, now, rng); } break; }
+      case 'hire': { const o = E.active(s).filter((x) => x !== c2); r = rng() < 0.7 ? E.apply(s, c2, { t: 'hire', to: pick(o) }, now, rng) : { ok: false }; if (!r.ok) { r = E.apply(s, c2, { t: 'nohire' }, now, rng); if (!r.ok) throw new Error('nohire'); } stats.hires = (stats.hires || 0) + 1; break; }
       case 'end': r = E.apply(s, c2, { t: 'end' }, now, rng); if (!r.ok) throw new Error('end'); break;
       case 'debt': { const d = s.debt; if (d.p !== c2) throw new Error('debitore diverso dal turno');
         const mine = Object.keys(s.own).filter((x) => s.own[x].o === c2).map(Number);

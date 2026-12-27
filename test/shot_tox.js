@@ -1,0 +1,10 @@
+const { chromium } = require('playwright');
+(async () => { const br = await chromium.launch(); const tv = await (await br.newContext({ viewport: { width: 1920, height: 1080 } })).newPage(); const errs = [];
+  tv.on('pageerror', (e) => errs.push(e.message));
+  await tv.goto('http://localhost:8080/tv.html?broker=ws://localhost:9001&fresh=1'); await tv.waitForFunction(() => document.querySelector('#lobNet').textContent.includes('aperto'));
+  await tv.evaluate(() => { const t = window.__tv; for (let i = 0; i < 3; i++) t.act(-1, { t: 'join', name: ['Mario', 'Luisa', 'Gino'][i], tok: i }); t.act(-1, { t: 'start' }); }); await tv.waitForTimeout(1500);
+  await tv.evaluate(() => { const t = window.__tv, S = t.S, i = CDATA.cards.imp.findIndex((c) => c.job === 'wreck'); S.turn = 0; S.sub = 'roll'; S.players[0].pos = 9; S.decks.imp = [i]; t.renderAll();
+    const r = Math.random, q = [0.01, 0.2]; Math.random = () => q.length ? q.shift() : r(); t.act(0, { t: 'roll' }); Math.random = r; });
+  await tv.waitForTimeout(1900 + 1700 + 3300); await tv.screenshot({ path: '/tmp/claude-0/s/194074681208/scratchpad/shots/tox_card.png' });
+  await tv.waitForTimeout(4500); await tv.screenshot({ path: '/tmp/claude-0/s/194074681208/scratchpad/shots/tox_wait.png' });
+  console.log('errors', errs); await br.close(); })();

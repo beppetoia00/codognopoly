@@ -114,6 +114,15 @@
       { x: 'Il dottore guarda le analisi, guarda te, riguarda le analisi e chiede: «Ha già fatto testamento?». Dallo spavento scappi a caso per il paese, cagandoti addosso.', k: 'tele' },
       { x: 'Scopri che il «massaggio thailandese» dietro la stazione non era thailandese e nemmeno un massaggio. Paghi 80 reni e non ne parli mai più. Mai.', k: 'cash', v: -80 },
       { x: 'Il cinema parrocchiale proietta per sbaglio il filmino che avevi sul telefono. Sala piena, c\'era anche tua suocera. TUTTI al Cimitero: tu dalla vergogna, gli altri dal ridere.', k: 'allto', v: 24 },
+      /* personaggi: i buoni agiscono subito, i cattivi (k: 'hire') si pagano per mandarli da un avversario */
+      { x: 'LA NONNA CON LA BUSTA ti blocca per strada, ti infila 150 reni nel taschino e sussurra: «Non dirlo a tua madre. E mangia, che sei uno stecchino».', k: 'cash', v: 150, ce: '👵', who: 'La Nonna con la Busta' },
+      { x: 'IL GEOMETRA AMICO passa dal Comune «a salutare» e torna con un\'autocertificazione firmata in bianco. Tienila: vale un\'uscita gratis dalla Zona Rossa.', k: 'free', ce: '📐', who: 'Il Geometra Amico' },
+      { x: 'LA SUORA ULTRÀ fa il giro del tavolo col cestino e uno sguardo che non ammette discussioni: ogni giocatore ti versa 30 reni «per le missioni».', k: 'each', v: 30, ce: '🙏', who: 'La Suora Ultrà' },
+      { x: 'IL MAGO DEL MERCATO ti legge la mano, sbianca e ti vende una busta «portafortuna»: dentro ci sono 200 reni, oppure una cambiale da 100.', k: 'lotto', v: 200, lose: 100, ce: '🔮', who: 'Il Mago del Mercato' },
+      { x: 'LO SPACCIATORE DELLA STAZIONE ti fa l\'occhiolino: per 60 reni offre «un assaggio» a un tuo avversario, che resta in botta e salta il prossimo turno.', k: 'hire', fee: 60, job: 'skip', a: 'tox', ce: '💊', who: 'Lo Spacciatore della Stazione' },
+      { x: 'I BALORDI DEL PARCHETTO cercano spicci «per il panino»: per 40 reni scippano fino a 120 reni a un avversario a tua scelta e te li portano ancora caldi.', k: 'hire', fee: 40, job: 'rob', v: 120, ce: '🧟', who: 'I Balordi del Parchetto' },
+      { x: 'IL TOSSICO DEL RAME ha un piede di porco e un sogno: per 50 reni smonta una casetta a un tuo avversario e si rivende le grondaie. Se non ha case, gli svuota 80 reni dal portafoglio: finiscono nel cappello del Re.', k: 'hire', fee: 50, job: 'wreck', v: 80, a: 'tox', ce: '🔧', who: 'Il Tossico del Rame' },
+      { x: 'LA VICINA IMPICCIONA sa tutto di tutti. Per 70 reni fa una telefonata anonima ai Carabinieri: un avversario a tua scelta finisce dritto in Zona Rossa.', k: 'hire', fee: 70, job: 'jail', ce: '👁️', who: 'La Vicina Impicciona' },
     ],
     voc: [
       { x: 'In paese si dice che hai fatto i soldi «in modo strano». Ogni giocatore ti paga 20 reni per farti stare zitto.', k: 'each', v: 20 },

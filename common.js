@@ -5,7 +5,7 @@
   const fmt = (n) => Math.round(n).toLocaleString('it-IT');
   // Grafiche illustrate (img/manifest.js): dove un'immagine manca resta l'emoji.
   const IMG = Object.assign({ cell: {}, tok: [], char: {}, cardCell: {}, back: {} }, root.CIMG || {});
-  const pic = (src, cls) => `<img class="${cls}" src="${src}" alt="" draggable="false">`;
+  const pic = (src, cls) => `<img class="${cls}" src="${src}" alt="" draggable="false" decoding="sync">`;
   const M = (n) => `<span class="mon">${fmt(n)}${IMG.coin ? pic(IMG.coin, 'rn rni') : '<i class="rn"></i>'}</span>`;
   function pubId(k) { let h = 5381; for (let i = 0; i < k.length; i++) h = ((h << 5) + h + k.charCodeAt(i)) >>> 0; return h.toString(36); }
   const rid = (n) => { const c = 'abcdefghijkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < n; i++) s += c[Math.floor(Math.random() * c.length)]; return s; };

@@ -43,7 +43,7 @@ for i, sp in enumerate(D['spaces']):
     if r: M['cell'][i] = r
 M['cardCell'] = {'imp': conv('caselle/carta-imprevisto.png', 'caselle/imp', 300), 'voc': conv('caselle/carta-voci.png', 'caselle/voc', 300)}
 for i, n in enumerate(D['tokens']): M['tok'].append(conv(f"pedine/{i + 1:02d}-{slug(n)}.png", f"pedine/{i + 1:02d}", 300))
-for k, f in {'blow': ['soffiatore'], 'curse': ['bestemmiatore'], 'king': ['re-della-panchina'], 'tony': ['tony', 'tony-il-pizzaiolo']}.items():
+for k, f in {'blow': ['soffiatore'], 'curse': ['bestemmiatore'], 'king': ['re-della-panchina'], 'tony': ['tony', 'tony-il-pizzaiolo'], 'tox': ['drogato']}.items():
     r = conv([f'carte/{x}.png' for x in f], f'carte/{f[0]}', 560)
     if r: M['char'][k] = r
 M['back'] = {'imp': conv('carte/dorso-imprevisti.png', 'carte/dorso-imp', 640, False), 'voc': conv('carte/dorso-voci.png', 'carte/dorso-voc', 640, False)}

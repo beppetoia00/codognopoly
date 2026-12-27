@@ -26,29 +26,34 @@
   window.addEventListener('resize', relayout);
 
   /* ---------- telecamera (solo vista 3D) ---------- */
-  const CAM = { over: { tilt: 33, z: -18, fy: -5 }, near: { tilt: 43, z: 84, fy: 0 }, dice: { tilt: 40, z: 60, fy: 4 } };
+  const CAM = { over: { tilt: 33, z: -18, fy: -5 }, near: { tilt: 40, z: 46, fy: 8 }, dice: { tilt: 40, z: 56, fy: 4 } };
   let camFree = 0, camDT = 0;
-  function camSet(px, py, o, spin, ms) {
+  function camSet(px, py, o, spin, ms, ease) {
     const c = $('#cam'); if (!d3) { c.style.transform = ''; return; }
-    c.style.transitionDuration = ms + 'ms'; $('#hud').classList.toggle('near', o !== CAM.over);
+    c.style.transitionDuration = ms + 'ms'; c.style.transitionTimingFunction = ease || ''; $('#hud').classList.toggle('near', o !== CAM.over);
     c.style.transform = `translate3d(${o.fx || 0}em, ${o.fy}em, ${o.z}em) rotateX(${o.tilt}deg) rotateZ(${spin}deg) translate3d(${(-px).toFixed(2)}em, ${(-py).toFixed(2)}em, 0)`;
   }
   function camOver(ms) { const b = $('#board'); cellXY(0); camSet(b.offsetWidth / unit / 2, b.offsetHeight / unit / 2, CAM.over, 0, ms == null ? 1100 : ms); }
   // Avvicina la telecamera a una casella.
-  function camOn(pos, ms) {
+  // Il punto in cui sta una pedina da sola sulla casella (in em del tabellone): è lì che guarda la telecamera.
+  function spotEm(pos) {
+    const c = cells[pos], art = slotsFor(pos) !== SLOTS.corner ? c.querySelector('.art') : null; if (!art) return cellEm(pos);
+    cellXY(pos); const b = $('#board');
+    return [(b.clientLeft + c.offsetLeft + c.clientLeft + art.offsetLeft + art.offsetWidth / 2) / unit, (b.clientTop + c.offsetTop + c.clientTop + art.offsetTop + art.offsetHeight * 0.8) / unit];
+  }
+  // Avvicina la telecamera a una casella: inquadratura sempre uguale, con la pedina al centro dello schermo. "ease" lineare per seguirla passo passo.
+  function camOn(pos, ms, ease) {
     if (!d3) return;
-    const [x, y] = cellEm(pos), sd = sideOf(pos), spin = sd === 'sl' ? 9 : sd === 'sr' ? -9 : pos === 10 || pos === 20 ? 5 : pos === 0 || pos === 30 ? -5 : 0;
-    // la pedina sta verso il bordo dello schermo dal suo lato, così davanti a lei si vede il tabellone
-    const top = sd === 'st' || pos === 20 || pos === 30, bot = sd === 'sb' || pos === 0 || pos === 10, left = sd === 'sl' || pos === 10 || pos === 20, right = sd === 'sr' || pos === 0 || pos === 30;
-    camSet(x, y, Object.assign({}, CAM.near, { fy: top ? -17 : bot ? 27 : 3, fx: left ? -30 : right ? 30 : 0 }), spin, ms);
+    // si guarda un po' verso il centro del tabellone, così non resta mezzo schermo di tavolo vuoto; lo spostamento cambia con continuità, senza scatti agli angoli
+    const [x, y] = spotEm(pos), b = $('#board'), cx = b.offsetWidth / unit / 2, cy = b.offsetHeight / unit / 2; camSet(x + (cx - x) * 0.16, y + (cy - y) * 0.1, CAM.near, 0, ms, ease);
   }
   function camDice() { if (!d3) return; const b = $('#board'); cellXY(0); camSet(b.offsetWidth / unit / 2, parseFloat($('#diceBox').style.top) + 6, CAM.dice, 0, 650); }
-  // Regia: a riposo la telecamera sta sulla pedina di chi è di turno (o di chi deve pagare); vista d'insieme per aste, attesa e fine partita.
+  // Regia: la telecamera si avvicina alla pedina solo quando tocca a lei (in attesa del lancio); dal lancio dei dadi in poi si vede tutto il tabellone.
   function camDirect(ms) {
     clearTimeout(camDT); if (!d3 || !S) return;
     const wait = camFree - Date.now(); if (wait > 0) { camDT = setTimeout(() => { if (!fxRunning) camDirect(); }, wait + 30); return; }
-    if (S.phase !== 'play' || S.sub === 'auction') { camOver(ms); return; }
-    const p = S.sub === 'debt' && S.debt ? S.debt.p : S.turn; camOn(shownPos[p] != null ? shownPos[p] : S.players[p].pos, ms == null ? 1100 : ms);
+    if (S.phase === 'play' && S.sub === 'roll' && S.players[S.turn] && !S.players[S.turn].out) { camOn(shownPos[S.turn] != null ? shownPos[S.turn] : S.players[S.turn].pos, ms == null ? 1100 : ms); return; }
+    camOver(ms == null ? 900 : ms);
   }
   function set3d(on) {
     d3 = on; $('#app').classList.toggle('d3', on); $('#b3d').classList.toggle('on', on); try { localStorage.setItem('cdp_3d', on ? '1' : '0'); } catch (e) { /* ok */ }
@@ -91,11 +96,11 @@
     });
     const db = $('#diceBox'); dice = [U.makeDie(), U.makeDie()]; dice.forEach((d) => db.insertBefore(d, $('#diceSum'))); U.setDie(dice[0], 6); U.setDie(dice[1], 6);
     const logo = D.LOGO || IMG.logo;
-    if (logo) { const img = new Image(); img.onload = () => { const l = $('#logo'); l.innerHTML = ''; l.appendChild(img); l.classList.add('im'); relayout();
+    if (logo) { const img = new Image(); img.decoding = 'sync'; img.onload = () => { const l = $('#logo'); l.innerHTML = ''; l.appendChild(img); l.classList.add('im'); relayout();
       const ll = document.querySelector('.lobL'); ll.querySelectorAll('.logoTxt, .tag').forEach((e) => e.remove()); const i2 = new Image(); i2.src = logo; i2.className = 'lobLogo'; ll.insertBefore(i2, ll.firstChild); }; img.src = logo; }
     if (IMG.center) $('#center').style.backgroundImage = `linear-gradient(#0005, #0005), url(${IMG.center})`;
     if (IMG.lobby) $('#lobby').style.backgroundImage = `linear-gradient(90deg, #07070ae6 0%, #07070ab3 55%, #07070a66 100%), url(${IMG.lobby})`;
-    ['imp', 'voc'].forEach((k) => { if (IMG.back[k]) { const dk = document.querySelector('.deck.' + k); dk.classList.add('im'); dk.style.backgroundImage = `url(${IMG.back[k]})`; } });
+    ['imp', 'voc'].forEach((k) => { if (IMG.back[k]) { const dk = document.querySelector('.deck.' + k); dk.classList.add('im'); dk.insertAdjacentHTML('afterbegin', U.pic(IMG.back[k], 'dkImg')); } });
   }
 
   /* ---------- rendering ---------- */
@@ -172,28 +177,50 @@
     for (const pos in per) per[pos].forEach((i, k) => {
       let [x, y] = cellXY(+pos), sl = slotsFor(+pos), o = per[pos].length === 1 ? [0, 0.5] : sl[k % sl.length], dy = d3 ? (sl === SLOTS.wide ? 1.6 : 2.4) : 0;
       const art = d3 && sl !== SLOTS.corner ? cells[+pos].querySelector('.art') : null;
-      if (art) { const c = cells[+pos], b = $('#board'); x = (c.offsetLeft + c.clientLeft + art.offsetLeft + art.offsetWidth / 2) / b.clientWidth * 100; y = (c.offsetTop + c.clientTop + art.offsetTop + art.offsetHeight * 0.8) / b.clientHeight * 100; dy = 0; o = per[pos].length === 1 ? [0, 0] : SLOTS.art[k % 8]; }
+      if (art) { const b = $('#board'), e = spotEm(+pos); x = (e[0] * unit - b.clientLeft) / b.clientWidth * 100; y = (e[1] * unit - b.clientTop) / b.clientHeight * 100; dy = 0; o = per[pos].length === 1 ? [0, 0] : SLOTS.art[k % 8]; }
       const el = layer.querySelector(`[data-p="${i}"]`); el.style.left = `calc(${x.toFixed(3)}% + ${o[0]}em)`; el.style.top = `calc(${y.toFixed(3)}% + ${o[1] + dy}em)`;
     });
   }
-  function whoTag(i) { const pl = S.players[i]; return `<span class="who" style="background:${pl.color}">${U.tokE(pl.tok)} ${U.esc(pl.name)}</span>`; }
+  // Riscrive un riquadro solo se il contenuto è cambiato: così le figurine non vengono ricaricate (e non spariscono) a ogni aggiornamento.
+  function setH(el, h) { if (el._h !== h) { el._h = h; el.innerHTML = h; } }
+  function whoTag(i) { const pl = S.players[i]; return `<span class="who" style="background:${pl.color}">${U.tokE(pl.tok)}<span>${U.esc(pl.name)}</span></span>`; }
   function renderStatus() {
-    const st = $('#status'), au = $('#auction');
-    au.classList.add('hidden');
-    if (S.phase !== 'play') { st.innerHTML = ''; return; }
+    const st = $('#status'); renderAuction();
+    if (S.phase !== 'play') { setH(st, ''); return; }
     const sub = S.sub, cur = S.players[S.turn];
     let t = '';
     if (sub === 'roll') t = `Tocca a ${whoTag(S.turn)}<small>${cur.jail ? 'È in Zona Rossa: doppio, multa o autocertificazione' : (S.again ? 'Doppio! Rilancia i dadi dal telefono' : 'Lancia i dadi dal telefono')}</small>`;
     else if (sub === 'buy') t = `${whoTag(S.turn)} è su <b>${U.esc(D.spaces[cur.pos].n)}</b><small>Compra per ${U.fmt(D.spaces[cur.pos].price)} reni o manda all'asta?</small>`;
+    else if (sub === 'hire' && S.hire) { const hc = D.cards[S.hire.deck][S.hire.i]; t = `${whoTag(S.turn)} tratta con <b>${hc.ce} ${U.esc(hc.who)}</b><small>Paga ${S.hire.fee} reni per mandarlo da un avversario?</small>`; }
     else if (sub === 'end') t = `${whoTag(S.turn)} sta facendo i conti<small>Può costruire, scambiare o passare il turno</small>`;
     else if (sub === 'debt' && S.debt) t = `${whoTag(S.debt.p)} deve ${U.M(S.debt.amt)}<small>Vende, ipoteca… o fallisce</small>`;
     else if (sub === 'auction' && S.auction) {
-      const a = S.auction, sp = D.spaces[a.pos];
-      t = ''; au.classList.remove('hidden'); if (a.bid !== lastBid) { if (a.lead >= 0) Snd.bid(); lastBid = a.bid; }
-      au.innerHTML = `<div class="aT">ASTA GIUDIZIARIA</div><div class="aP">${U.esc(sp.n)}</div><div class="aB">${a.lead >= 0 ? U.M(a.bid) : '—'}</div>
-        <div style="font-size:2em;margin-bottom:.4em">${a.lead >= 0 ? 'Vince ' + whoTag(a.lead) : 'Nessuna offerta. Offrite dal telefono!'}</div><div class="bar"><i id="aBar"></i></div>`;
+      t = '';
     }
-    st.innerHTML = t;
+    setH(st, t);
+  }
+  // L'asta sta in primo piano sullo schermo e si aggiorna a ogni offerta, anche mentre girano altre animazioni.
+  let aucKey = '';
+  function renderAuction() {
+    const au = $('#auction'), a = S && S.phase === 'play' && S.sub === 'auction' ? S.auction : null;
+    if (!a) { if (aucKey) { au.classList.add('hidden'); aucKey = ''; } lastBid = -1; return; }
+    const key = [a.pos, a.bid, a.lead, a.out.join('.')].join('|'); if (key === aucKey) return;
+    const sp = D.spaces[a.pos], g = sp.g != null && D.groups[sp.g], fresh = !aucKey, up = a.bid !== lastBid && a.lead >= 0; aucKey = key; lastBid = a.bid;
+    if (up) { Snd.bid(); emote(a.lead, '💰'); say(`${S.players[a.lead].name}, ${a.bid}!`); }
+    const chips = S.players.map((x, i) => x.out ? '' : `<span class="aC${i === a.lead ? ' lead' : ''}${a.out.includes(i) ? ' out' : ''}" style="--pc:${x.color}">${U.tokE(x.tok)} ${U.esc(x.name)}${i === a.lead ? ' 👑' : (a.out.includes(i) ? ' ✖' : '')}</span>`).join('');
+    au.innerHTML = `<div class="aT">⚖️ ASTA GIUDIZIARIA</div>
+      <div class="aRow">${IMG.cell[a.pos] ? U.pic(IMG.cell[a.pos], 'aArt') : ''}<div><div class="aP"${g ? ` style="border-color:${g.c || g.color || '#fff'}"` : ''}>${U.esc(sp.n)}</div><div class="aV">valore ${U.fmt(sp.price)} reni</div></div></div>
+      <div class="aB${up ? ' pop' : ''}">${a.lead >= 0 ? U.M(a.bid) : '—'}</div>
+      <div class="aL">${a.lead >= 0 ? 'Vince ' + whoTag(a.lead) : 'Nessuna offerta. Offrite dal telefono!'}</div>
+      <div class="aCs">${chips}</div>
+      <div class="aTime"><b id="aSec"></b><div class="bar"><i id="aBar"></i></div></div>`;
+    au.classList.remove('hidden'); if (fresh) { au.classList.remove('in'); void au.offsetWidth; au.classList.add('in'); } aucClock();
+  }
+  function aucClock() {
+    if (!S || S.sub !== 'auction' || !S.auction) return;
+    const rem = Math.max(0, S.auction.ends - Date.now()), bar = $('#aBar'), sec = $('#aSec');
+    if (bar) { bar.style.width = Math.min(100, rem / 90) + '%'; bar.classList.toggle('hot', rem < 3500); }
+    if (sec) { const n = Math.ceil(rem / 1000); if (sec.textContent !== String(n)) { sec.textContent = n; sec.classList.toggle('hot', n <= 3); if (n <= 3 && n > 0) Snd.tick && Snd.tick(); } }
   }
   function renderTrade() {
     const b = $('#tradeBox'), tr = S.trade;
@@ -247,7 +274,7 @@
   /* Il cantiere: una scena grande al centro del tabellone, poi la casa vola sulla sua casella. */
   async function buildScene(f) {
     const sp = D.spaces[f.pos], g = D.groups[sp.g], before = f.up ? f.h - 1 : f.h + 1, eco = f.up && f.h === 5, site = $('#site');
-    camOn(f.pos, 700); camFree = Date.now() + E.dur(f) + 1300;
+    camOver(700);
     const land = () => { shownH[f.pos] = f.h; popPos = f.pos; renderBoard(); popPos = -1; const hs = cells[f.pos].querySelector('.hs'); if (hs) { hs.classList.remove('pop'); void hs.offsetWidth; hs.classList.add('pop'); } flash(f.pos); };
     const H1 = U.houseStr(1), H5 = U.houseStr(5), old = before >= 5 ? `<i class="h big old">${H5}</i>` : `<i class="h old">${H1}</i>`.repeat(before);
     const title = f.up ? (eco ? 'ECOMOSTRO IN ARRIVO' : 'CANTIERE ABUSIVO') : 'DEMOLIZIONE';
@@ -296,35 +323,40 @@
     const el = document.querySelector(`.tok[data-p="${p}"] .tIn`); if (!el) return;
     el.querySelectorAll('.emo').forEach((x) => x.remove()); const b = document.createElement('i'); b.className = 'emo'; b.textContent = e; el.appendChild(b); setTimeout(() => b.remove(), 1900);
   }
+  // La somma dei dadi resta in vista sopra i dadi finché la pedina non è arrivata.
+  let sumT = 0;
+  function sumHide(ms) { clearTimeout(sumT); sumT = setTimeout(() => { const ds = $('#diceSum'); if (ds.classList.contains('show')) { ds.classList.remove('show'); ds.classList.add('bye'); } }, ms); }
   async function playFx(f) {
     const d = E.dur(f), pl = S.players[f.p], nmH = pl ? `<b style="color:${pl.color}">${U.tokE(pl.tok)} ${U.esc(pl.name)}</b>` : '';
     const t0 = Date.now(), rest = () => U.sleep(Math.max(0, d - (Date.now() - t0)));
     switch (f.t) {
-      case 'roll': { camDice(); Snd.dice(); $('#cardBox').classList.add('hidden'); U.setDie(dice[0], f.d[0], true); U.setDie(dice[1], f.d[1], true);
-        const ds = $('#diceSum'), dbl = f.d[0] === f.d[1]; ds.className = ''; ds.textContent = f.d[0] + f.d[1];
+      case 'roll': { camOver(800); Snd.dice(); $('#cardBox').classList.add('hidden'); U.setDie(dice[0], f.d[0], true); U.setDie(dice[1], f.d[1], true);
+        const ds = $('#diceSum'), dbl = f.d[0] === f.d[1]; clearTimeout(sumT); ds.className = ''; ds.textContent = f.d[0] + f.d[1]; sumHide(1380 + 3200);
         setTimeout(() => { void ds.offsetWidth; ds.className = 'show' + (dbl ? ' dbl' : ''); if (dbl) { Snd.ding(); emote(f.p, '🔥'); } say(`${f.d[0] + f.d[1]}${dbl ? '. Doppio! ' + any(['Che culo.', 'Culo sfacciato.', 'Tira ancora, raccomandato.']) : ''}`); }, 1380);
         setTimeout(() => banner(`${nmH} tira <b>${f.d[0]} + ${f.d[1]}</b>${f.d[0] === f.d[1] ? ' — DOPPIO!' : ''}`, f.d[0] === f.d[1] ? 'good' : '', 1200), 1300); break; }
       case 'move': {
         const el = document.querySelector(`.tok[data-p="${f.p}"]`), step = f.n > 0 ? 1 : -1;
-        camOn(shownPos[f.p], 480); await U.sleep(d3 ? 480 : 0);
+        camOver(700); if ($('#diceSum').classList.contains('show')) clearTimeout(sumT);
         for (let k = 0; k < Math.abs(f.n); k++) {
-          shownPos[f.p] = ((shownPos[f.p] + step) % D.N + D.N) % D.N; placeTokens(); camOn(shownPos[f.p], 520);
+          shownPos[f.p] = ((shownPos[f.p] + step) % D.N + D.N) % D.N; placeTokens();
           { const c = cells[shownPos[f.p]]; c.classList.add('pass'); setTimeout(() => c.classList.remove('pass'), 420); }
           if (el) { el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); } Snd.step(k); await U.sleep(240);
         }
-        shownPos[f.p] = f.to; placeTokens(); flash(f.to); ring(f.to, pl.color); Snd.land(); camOn(f.to, 400); { const c = cells[f.to]; c.classList.remove('landed'); void c.offsetWidth; c.classList.add('landed'); if (D.spaces[f.to].t !== 'card') say(D.spaces[f.to].n); } if (el) { el.classList.remove('hop'); el.classList.add('squash'); setTimeout(() => el.classList.remove('squash'), 400); } break;
+        shownPos[f.p] = f.to; placeTokens(); flash(f.to); ring(f.to, pl.color); Snd.land(); sumHide(1100); { const c = cells[f.to]; c.classList.remove('landed'); void c.offsetWidth; c.classList.add('landed'); if (D.spaces[f.to].t !== 'card') say(D.spaces[f.to].n); } if (el) { el.classList.remove('hop'); el.classList.add('squash'); setTimeout(() => el.classList.remove('squash'), 400); } break;
       }
       case 'jail': camOver(900); Snd.jail(); Snd.duck(d); emote(f.p, '😱'); say(`Zona rossa! ${pl.name} va in quarantena. ` + any(['Ciao ciao, stronzo.', 'E non piangere.', 'Portati la saponetta.', 'Era ora.']), { pri: 1 }); big('🚧', 'ZONA ROSSA', `${U.esc(pl.name)} è in quarantena. Senza autocertificazione.`, d - 300); await U.sleep(450); shownPos[f.p] = D.JAIL; placeTokens(f.p); break;
       case 'card': {
         Snd.card(); Snd.duck(d); const cb = $('#cardBox'), ci = cb.querySelector('.cardIn'), bk = cb.querySelector('.cardBack'), ch = cb.querySelector('.cardChar'), chSrc = IMG.char[f.a];
         ci.className = 'cardIn ' + f.deck + (IMG.back[f.deck] ? ' flip' : '') + (chSrc ? ' hasChar' : ''); bk.className = 'cardBack' + (IMG.back[f.deck] ? ' on' : ''); bk.style.backgroundImage = IMG.back[f.deck] ? `url(${IMG.back[f.deck]})` : '';
-        ch.innerHTML = chSrc ? U.pic(chSrc, '') : ''; if (IMG.back[f.deck]) setTimeout(() => Snd.card(), 520);
+        const cd = D.cards[f.deck][f.i]; if (!chSrc && cd.ce) ci.classList.add('hasChar');
+        ch.innerHTML = chSrc ? U.pic(chSrc, '') : (cd.ce ? `<span class="chE">${cd.ce}</span>` : ''); if (IMG.back[f.deck]) setTimeout(() => Snd.card(), 520);
         cb.querySelector('.cardDeck').textContent = U.deckName(f.deck); cb.querySelector('.cardTxt').textContent = U.cardText(f.deck, f.i); cb.querySelector('.cardWho').textContent = `pescata da ${pl.name}`;
         cb.classList.remove('hidden'); void ci.offsetWidth; emote(f.p, f.deck === 'imp' ? '❗' : '👂');
         say([f.deck === 'imp' ? 'Imprevisto!' : 'Voci di paese!'].concat(CHARV[f.a] ? [CHARV[f.a]] : [], [U.cardText(f.deck, f.i)]), { pri: 1 });
         if (f.a === 'blow') setTimeout(() => { Snd.blow(); leaves(shownPos[f.p]); }, 1600);
         if (f.a === 'curse') setTimeout(curse, 1500);
         if (f.a === 'king') setTimeout(() => { Snd.king(); floatAt(D.POT, '👑', 'pos'); flash(D.POT); }, 1600);
+        if (f.a === 'tox') setTimeout(() => { Snd.ding(); burst(50, 50, ['🍄', '🌀', '⭐', '🦋', '💊'], 14, 36, 'curse'); }, 1700);
         if (f.a === 'tony') setTimeout(() => { Snd.ding(); burst(50, 50, ['🍕', '🍕', '🧀', '🍅', '🍕'], 14, 36, 'curse'); }, 1700);
         await rest(); cb.classList.add('hidden'); break;
       }
@@ -333,7 +365,7 @@
         banner(`${nmH} paga ${U.M(-f.amt)} a <b style="color:${to.color}">${U.tokE(to.tok)} ${U.esc(to.name)}</b>`, 'bad', d); floatAt(shownPos[f.p], '−' + U.fmt(-f.amt), 'neg'); coins(shownPos[f.p], 5); break; }
       case 'cash': emote(f.p, f.amt >= 0 ? '🤑' : '😤'); say(`${pl.name} ${f.amt >= 0 ? 'incassa' : 'paga'} ${U.fmt(Math.abs(f.amt))} reni.` + (Math.random() < 0.4 ? ' ' + any(f.amt >= 0 ? ['Culo sfacciato.', 'Soldi sporchi, ma sempre soldi.', 'Chissà chi ha fregato.'] : ['Che botta.', 'Soldi buttati nel cesso.', 'Ti sta bene.', 'Anche oggi si mangia domani.']) : '')); coins(shownPos[f.p], Math.min(9, 3 + Math.round(Math.abs(f.amt) / 40))); if (f.amt >= 0) { Snd.coin(); banner(`${nmH} incassa ${U.M(f.amt)}${f.why ? ' · ' + U.esc(f.why) : ''}`, 'good', d + 300); floatAt(shownPos[f.p], '+' + U.fmt(f.amt), 'pos'); }
         else { Snd.bad(); banner(`${nmH} paga ${U.M(-f.amt)}${f.why ? ' · ' + U.esc(f.why) : ''}`, 'bad', d + 300); floatAt(shownPos[f.p], '−' + U.fmt(-f.amt), 'neg'); } break;
-      case 'pot': camOn(D.POT, 600); Snd.win(); emote(f.p, '👑'); say(`${pl.name} si prende il cappello del Re! Che culo schifoso.`); banner(`👑 ${nmH} si prende il cappello del Re: ${U.M(f.amt)}`, 'good', d); floatAt(D.POT, '+' + U.fmt(f.amt), 'pos'); break;
+      case 'pot': Snd.win(); emote(f.p, '👑'); say(`${pl.name} si prende il cappello del Re! Che culo schifoso.`); banner(`👑 ${nmH} si prende il cappello del Re: ${U.M(f.amt)}`, 'good', d); floatAt(D.POT, '+' + U.fmt(f.amt), 'pos'); break;
       case 'swap': { camOver(600); const q = S.players[f.q]; Snd.blow(); say('Scambio di posto!'); quake(350); shownPos[f.p] = f.b; shownPos[f.q] = f.a; placeTokens([f.p, f.q]); setTimeout(() => { flash(f.a); flash(f.b); ring(f.a, q.color); ring(f.b, pl.color); Snd.land(); }, 900);
         banner(`🔀 ${nmH} e <b style="color:${q.color}">${U.tokE(q.tok)} ${U.esc(q.name)}</b> si scambiano di posto`, '', d); break; }
       case 'gather': { camOver(600); say(`Tutti a ${D.spaces[f.pos].n}!`); [0, 0.75, 1.5].forEach((t) => Snd.bell(t)); f.who.forEach((x) => { shownPos[x] = f.pos; }); placeTokens(f.who); setTimeout(() => { flash(f.pos); quake(400); Snd.thud(); }, 900);
@@ -346,6 +378,8 @@
         if (f.auc) { Snd.gavel(); setTimeout(() => Snd.coin(), 450); } else Snd.register(); renderBoard(); flash(f.pos); banner(`${nmH} ${f.auc ? 'vince l\'asta:' : 'compra'} <b>${U.esc(D.spaces[f.pos].n)}</b> per ${U.M(f.amt)}`, 'good', d); break;
       case 'build': { say(f.up ? (f.h === 5 ? 'Ecomostro! Che schifo meraviglioso.' : any(['Abuso edilizio! Tanto arriva il condono.', 'Un\'altra casetta abusiva. Il geometra è un amico.', 'Cemento e bustarelle.'])) : 'Demolizione.');
         banner(f.up ? (f.h === 5 ? `🏭 ${nmH} tira su un ECOMOSTRO in ${U.esc(D.spaces[f.pos].n)}` : `🏠 ${nmH}: abuso edilizio in ${U.esc(D.spaces[f.pos].n)}`) : `🔨 ${nmH} demolisce in ${U.esc(D.spaces[f.pos].n)}`, f.up ? 'good' : '', d); await buildScene(f); break; }
+      case 'hire': { const q = S.players[f.q]; Snd.blow(); setTimeout(() => Snd.bad(), 600); setTimeout(() => { emote(f.q, f.ce); flash(shownPos[f.q]); quake(300); }, 700); emote(f.p, '😈');
+        banner(`${f.ce} ${nmH} paga ${U.M(f.fee)} e manda <b>${U.esc(f.who)}</b> da <b style="color:${q.color}">${U.tokE(q.tok)} ${U.esc(q.name)}</b>`, 'bad', d); say(`${pl.name} manda ${f.who} da ${q.name}. ` + any(['Che infame.', 'Che carogna.', 'Bella gente.', 'Complimenti, merda.'])); break; }
       case 'toast': if (f.bad) Snd.bad(); say(f.x); banner(U.esc(f.x), f.bad ? 'bad' : '', d + 400); break;
       case 'trade': Snd.coin(); say('Affare fatto.'); renderBoard(); banner(`🤝 Affare fatto tra ${nmH} e <b>${U.esc(S.players[f.to].name)}</b>`, 'good', d); break;
       case 'turn': camOn(shownPos[f.p], 1100); Snd.turn(); renderPlayers(); renderHudPl(); setTimeout(() => emote(f.p, '👋'), 700);
@@ -364,9 +398,10 @@
   function afterApply() {
     const nf = S.fx.filter((f) => f.id > lastFx); lastFx = S.fxSeq;
     nf.forEach((f) => { if (f.t === 'build' && shownH[f.pos] == null) shownH[f.pos] = f.up ? f.h - 1 : f.h + 1; });
+    renderAuction();
     if (nf.length) { fxQ.push(...nf); runFx(); renderStatusLight(); } else if (!fxRunning) renderAll(); else { renderLobby(); }
   }
-  function renderStatusLight() { renderTrade(); renderLog(); renderLobby(); if (!fxRunning) { renderStatus(); } else { $('#status').innerHTML = ''; $('#auction').classList.add('hidden'); } }
+  function renderStatusLight() { renderTrade(); renderLog(); renderLobby(); if (!fxRunning) { renderStatus(); } else { setH($('#status'), ''); } }
 
   /* ---------- rete / arbitro ---------- */
   function publish() {
@@ -396,7 +431,7 @@
     const p = keys[m.k]; if (p == null) { note(id, 'Non sei a questo tavolo'); return; }
     if (['start', 'endgame', 'kick', 'rematch'].includes(a.t) && p !== 0) { note(id, 'Solo il capotavola può farlo'); return; }
     if (a.t === 'rematch') { rematch(); return; }
-    if (now < busyUntil - 200 && a.t !== 'setme') { note(id, 'Un attimo…'); return; }
+    if (now < busyUntil - 200 && a.t !== 'setme' && a.t !== 'bid' && a.t !== 'apass') { note(id, 'Un attimo…'); return; }
     const r = act(a.t === 'start' || a.t === 'endgame' || a.t === 'kick' ? -1 : p, a);
     if (!r.ok) note(id, r.err);
   }
@@ -433,10 +468,10 @@
     if (!S || S.phase !== 'play') return;
     const now = Date.now();
     if (S.sub === 'auction' && S.auction) {
-      const bar = $('#aBar'); if (bar) bar.style.width = Math.max(0, Math.min(100, (S.auction.ends - now) / 90)) + '%';
+      aucClock();
       if (now >= S.auction.ends && now >= busyUntil) act(-1, { t: 'tick' });
     }
-  }, 200);
+  }, 100);
 
   /* ---------- avvio ---------- */
   function boot(resume) {
@@ -446,6 +481,14 @@
     renderAll(); connect();
   }
   buildBoard(); U.wakeLock();
+  // Se la TV non ce la fa con la vista 3D (pochi fotogrammi al secondo per un po'), si passa da soli a quella piatta.
+  if (!navigator.webdriver && window.requestAnimationFrame) {
+    let n = 0, t0 = performance.now(), slow = 0;
+    const tick = (t) => { n++; if (t - t0 >= 3000) { const fps = n * 1000 / (t - t0); n = 0; t0 = t;
+      if (d3 && S && S.phase === 'play' && !document.hidden) { slow = fps < 14 ? slow + 1 : 0; if (slow >= 3) { slow = 0; set3d(false); banner('📺 Questa TV fatica con la vista 3D: passo a quella piatta. Per riprovare, tasto 3D.', '', 6000); } } else slow = 0; }
+      requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
   { let want = qs.get('flat') ? '0' : null; try { want = want || localStorage.getItem('cdp_3d'); } catch (e) { /* ok */ } set3d(want !== '0'); }
   $('#b3d').onclick = () => set3d(!d3);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);

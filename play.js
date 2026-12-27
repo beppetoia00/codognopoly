@@ -10,7 +10,7 @@
   let autoJoined = false, armed = { key: '', t: 0 };
   const sure = (key) => { if (armed.key === key && Date.now() - armed.t < 3500) { armed = { key: '', t: 0 }; return true; } armed = { key, t: Date.now() }; toast('Sicuro? Tocca di nuovo per confermare'); return false; };
   const myId = U.pubId(k);
-  const SUSP = ['roll', 'move', 'card', 'jail', 'rent', 'pot', 'bankrupt', 'swap', 'gather', 'all', 'jump'];
+  const SUSP = ['roll', 'move', 'card', 'jail', 'rent', 'pot', 'bankrupt', 'swap', 'gather', 'all', 'jump', 'hire'];
   const MANAGE = ['roll', 'end', 'debt'];
   let net = null, S = null, me = -1, tab = 'game', pendT = 0, waiting = false, lockUntil = 0, lastFx = -1, aucEnd = 0, pickTok = -1, sheetPos = -1, lastCash = null, wasMyTurn = false, gotState = false;
   const draft = { to: -1, g: { cash: 0, props: [], cards: 0 }, r: { cash: 0, props: [], cards: 0 } };
@@ -20,9 +20,10 @@
   const vib = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) { /* no */ } };
   const locked = () => waiting || Date.now() < lockUntil;
   let viewKey = '', enterT = 0, wasMine = false;
-  function send(a) {
+  function send(a, quick) {
     if (!net) return;
     net.pub('a', { k, aid: U.rid(10), a });
+    if (quick) return; // offerte all'asta: nessuna attesa, si può rilanciare subito
     lockUntil = Math.max(lockUntil, Date.now() + 700); setTimeout(render, 720);
     document.querySelectorAll('#view button, #sheet button').forEach((b) => { if (!b.dataset.nolock) b.disabled = true; });
   }
@@ -101,11 +102,11 @@
   }
   function auctionBox() {
     const a = S.auction, sp = D.spaces[a.pos], pl = S.players[me], passed = a.out.includes(me), lead = a.lead === me;
-    const bb = (inc) => { const amt = Math.max(a.bid + inc, 10); return `<button class="big gold" data-a="bid" data-amt="${amt}" ${locked() || passed || pl.out || amt > pl.cash ? 'disabled' : ''}>+${inc}</button>`; };
+    const bb = (inc) => { const amt = Math.max(a.bid + inc, 10); return `<button class="big gold" data-a="bid" data-amt="${amt}" ${passed || pl.out || amt > pl.cash ? 'disabled' : ''}>+${inc}<small>${amt}</small></button>`; };
     return `<div class="box auc"><h3>⚖️ Asta giudiziaria</h3><div style="font-size:22px;font-weight:700">${U.esc(sp.n)}</div>
       <div class="aB">${a.lead >= 0 ? U.M(a.bid) : '—'}</div><div>${a.lead >= 0 ? (lead ? '<span class="mine">Stai vincendo tu!</span>' : 'Vince ' + U.esc(S.players[a.lead].name)) : 'Nessuna offerta'}</div>
-      <div class="bar"><i id="aBar"></i></div>
-      ${pl.out ? '' : `<div class="btnRow">${bb(10)}${bb(50)}${bb(100)}</div><div style="margin-top:12px">${B('apass', passed ? 'HAI PASSATO' : 'PASSO', 'big alt', '', passed || lead)}</div>`}</div>`;
+      <div class="aTime"><b id="aSec"></b><div class="bar"><i id="aBar"></i></div></div>
+      ${pl.out ? '' : `<div class="btnRow">${bb(10)}${bb(50)}${bb(100)}</div><div style="margin-top:12px"><button class="big alt" data-a="apass" ${passed || lead ? 'disabled' : ''}>${passed ? 'HAI PASSATO' : 'PASSO'}</button></div>`}</div>`;
   }
 
   /* ---------- viste ---------- */
@@ -150,6 +151,12 @@
       h += B('buy', `COMPRA · ${U.fmt(sp.price)} reni`, 'big ok', '', pl.cash < sp.price);
       h += B('pass', 'NO, ALL\'ASTA', 'big alt');
       if (pl.cash < sp.price) h += `<div class="mut" style="text-align:center">Non hai abbastanza reni: va all'asta.</div>`;
+    } else if (S.sub === 'hire' && S.hire) {
+      const hc = D.cards[S.hire.deck][S.hire.i];
+      h += cardBox();
+      h += `<div class="box" style="border-color:var(--red)"><div class="turnMsg">${hc.ce} ${U.esc(hc.who)}<small>Costa ${U.fmt(S.hire.fee)} reni. Da chi lo mandi?</small></div><div class="col" style="margin-top:10px">`
+        + S.players.map((x, i) => (i === me || x.out) ? '' : `<button class="big hireB" data-a="hire" data-to="${i}" style="--pc:${x.color}" ${locked() || (hc.job === 'jail' && x.jail) ? 'disabled' : ''}>${U.tokE(x.tok)} ${U.esc(x.name)}</button>`).join('') + '</div></div>';
+      h += B('nohire', 'NO, MANDALO VIA', 'big alt');
     } else if (S.sub === 'end') {
       h += cardBox();
       h += `<div class="turnMsg">Sei su ${U.esc(D.spaces[pl.pos].n)}<small>Puoi costruire o scambiare, poi passa il turno.</small></div>`;
@@ -282,8 +289,12 @@
     const b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
     const a = b.dataset.a, pos = +b.dataset.pos;
     switch (a) {
-      case 'roll': case 'jailpay': case 'jailcard': case 'buy': case 'pass': case 'end': case 'paydebt': case 'apass': case 'tyes': case 'tno': case 'tcancel': case 'start': case 'rematch': send({ t: a }); break;
-      case 'bid': send({ t: 'bid', amt: +b.dataset.amt }); break;
+      case 'roll': case 'jailpay': case 'jailcard': case 'buy': case 'pass': case 'end': case 'paydebt': case 'tyes': case 'tno': case 'tcancel': case 'start': case 'rematch': send({ t: a }); break;
+      case 'bid': { const amt = +b.dataset.amt, au = S.auction; send({ t: 'bid', amt }, true); vib(25);
+        if (au && amt > au.bid) { au.bid = amt; au.lead = me; aucEnd = Date.now() + 9000; render(); } break; } // si vede subito, poi la TV conferma
+      case 'apass': { const au = S.auction; send({ t: 'apass' }, true); if (au && !au.out.includes(me)) { au.out.push(me); render(); } break; }
+      case 'hire': send({ t: 'hire', to: +b.dataset.to }); break;
+      case 'nohire': send({ t: 'nohire' }); break;
       case 'bankrupt': if (sure(a)) send({ t: 'bankrupt' }); break;
       case 'quit': if (sure(a)) send({ t: 'quit' }); break;
       case 'endgame': if (sure(a)) send({ t: 'endgame' }); break;
@@ -317,7 +328,7 @@
     $('#joinMsg').textContent = 'Mi siedo…';
   };
   try { $('#inName').value = localStorage.getItem('cdp_name') || ''; } catch (e) { /* ok */ }
-  setInterval(() => { const bar = $('#aBar'); if (bar && aucEnd) bar.style.width = Math.max(0, Math.min(100, (aucEnd - Date.now()) / 90)) + '%'; }, 150);
+  setInterval(() => { const bar = $('#aBar'), sec = $('#aSec'); if (!aucEnd) return; const rem = Math.max(0, aucEnd - Date.now()); if (bar) bar.style.width = Math.min(100, rem / 90) + '%'; if (sec) sec.textContent = Math.ceil(rem / 1000); }, 100);
 
   /* ---------- avvio ---------- */
   async function start() {

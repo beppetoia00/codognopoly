@@ -126,7 +126,7 @@ Il prezzo è in reni. La colonna «Battuta» è il testo che compare nel gioco: 
 
 ## 6. Carte
 
-Due mazzi da 38 carte. I testi li mette il gioco: servono **i due dorsi**, **le due icone-casella** e **i quattro personaggi**.
+Due mazzi da 46 carte. I testi li mette il gioco: servono **i due dorsi**, **le due icone-casella** e **i quattro personaggi**.
 
 - **Imprevisti** (rosso): dorso con un fulmine, un gatto nero e un punto esclamativo. Icona-casella: esplosione da fumetto.
 - **Voci di Paese** (verde acido): dorso con una tendina scostata e un occhio che spia, bocche che sussurrano. Icona-casella: megafono o bocca che parla all'orecchio.
@@ -180,6 +180,14 @@ Due mazzi da 38 carte. I testi li mette il gioco: servono **i due dorsi**, **le 
 36. Il dottore guarda le analisi, guarda te, riguarda le analisi e chiede: «Ha già fatto testamento?». Dallo spavento scappi a caso per il paese, cagandoti addosso.
 37. Scopri che il «massaggio thailandese» dietro la stazione non era thailandese e nemmeno un massaggio. Paghi 80 reni e non ne parli mai più. Mai.
 38. Il cinema parrocchiale proietta per sbaglio il filmino che avevi sul telefono. Sala piena, c'era anche tua suocera. TUTTI al Cimitero: tu dalla vergogna, gli altri dal ridere.
+39. LA NONNA CON LA BUSTA ti blocca per strada, ti infila 150 reni nel taschino e sussurra: «Non dirlo a tua madre. E mangia, che sei uno stecchino».
+40. IL GEOMETRA AMICO passa dal Comune «a salutare» e torna con un'autocertificazione firmata in bianco. Tienila: vale un'uscita gratis dalla Zona Rossa.
+41. LA SUORA ULTRÀ fa il giro del tavolo col cestino e uno sguardo che non ammette discussioni: ogni giocatore ti versa 30 reni «per le missioni».
+42. IL MAGO DEL MERCATO ti legge la mano, sbianca e ti vende una busta «portafortuna»: dentro ci sono 200 reni, oppure una cambiale da 100.
+43. LO SPACCIATORE DELLA STAZIONE ti fa l'occhiolino: per 60 reni offre «un assaggio» a un tuo avversario, che resta in botta e salta il prossimo turno.
+44. I BALORDI DEL PARCHETTO cercano spicci «per il panino»: per 40 reni scippano fino a 120 reni a un avversario a tua scelta e te li portano ancora caldi.
+45. IL TOSSICO DEL RAME ha un piede di porco e un sogno: per 50 reni smonta una casetta a un tuo avversario e si rivende le grondaie. Se non ha case, gli svuota 80 reni dal portafoglio: finiscono nel cappello del Re.
+46. LA VICINA IMPICCIONA sa tutto di tutti. Per 70 reni fa una telefonata anonima ai Carabinieri: un avversario a tua scelta finisce dritto in Zona Rossa.
 
 **Voci di Paese**
 

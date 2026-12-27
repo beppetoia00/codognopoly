@@ -3,7 +3,7 @@
   const D = (typeof module !== 'undefined' && module.exports) ? require('./data.js') : root.CDATA;
   const N = D.N;
 
-  const DUR = { roll: 1900, jump: 1000, card: 4900, rent: 1500, cash: 900, buy: 1300, build: 1000, jail: 1700, toast: 1300, bankrupt: 3200, win: 500, pot: 1800, turn: 700, trade: 1800, swap: 1900, gather: 2400, all: 1700 };
+  const DUR = { roll: 1900, jump: 1000, card: 4900, rent: 1500, cash: 900, buy: 1300, build: 1000, jail: 1700, toast: 1300, bankrupt: 3200, win: 500, pot: 1800, turn: 700, trade: 1800, swap: 1900, gather: 2400, all: 1700, hire: 2000 };
   function dur(f) {
     if (f.t === 'move') return Math.abs(f.n) * 240 + 900;
     if (f.t === 'card') return Math.max(DUR.card, Math.min(8200, 3200 + D.cards[f.deck][f.i].x.length * 32)); // il tempo di leggerla (e di sentirla)
@@ -173,6 +173,12 @@
         break;
       }
       case 'lotto': if (s._rng() < 0.5) gain(s, p, c.v, 'Gratta e Vinci'); else charge(s, p, c.lose, -1, 'Gratta e Vinci'); break;
+      case 'hire': { // un personaggio losco: chi pesca decide dal telefono se pagarlo e contro chi mandarlo
+        if (!active(s).some((x) => x !== p)) break;
+        if (pl.cash < c.fee) { fx(s, { t: 'toast', p, x: `${pl.name} non ha ${c.fee} reni: ${c.who} se ne va schifato.` }); log(s, `${pl.name} non può permettersi ${c.who}.`); break; }
+        s.hire = { p, deck, i, fee: c.fee, job: c.job }; s.sub = 'hire';
+        break;
+      }
       case 'ruspa': {
         let best = -1; for (const k in s.own) { const o = s.own[k]; if (o.o === p && o.h > 0 && (best < 0 || o.h > s.own[best].h)) best = +k; }
         if (best < 0) { gain(s, p, c.v, 'onestà involontaria'); break; }
@@ -191,16 +197,21 @@
 
   function finish(s) {
     if (s.phase !== 'play') return;
-    if (s.sub === 'buy' || s.sub === 'debt' || s.sub === 'auction') return;
+    if (s.sub === 'buy' || s.sub === 'debt' || s.sub === 'auction' || s.sub === 'hire') return;
     const cur = P(s, s.turn);
     if (cur.out) return nextTurn(s);
     s.sub = (s.again && cur.jail === 0) ? 'roll' : 'end';
   }
   function nextTurn(s) {
-    s.dbl = 0; s.again = false; s.debt = null;
+    s.dbl = 0; s.again = false; s.debt = null; s.hire = null;
     const n = s.players.length;
-    let g = 0;
-    do { s.turn = (s.turn + 1) % n; if (s.turn === 0) s.round++; } while (P(s, s.turn).out && ++g < n + 1);
+    for (let g = 0; g < 3 * n + 3; g++) {
+      s.turn = (s.turn + 1) % n; if (s.turn === 0) s.round++;
+      const q = P(s, s.turn); if (q.out) continue;
+      // chi è «in botta» (carta dello Spacciatore) salta il turno
+      if (q.skip > 0 && active(s).length > 1) { q.skip--; fx(s, { t: 'toast', p: s.turn, bad: 1, x: `${q.name} è ancora in botta: salta il turno.` }); log(s, `${q.name} è ancora in botta e salta il turno.`); continue; }
+      break;
+    }
     s.sub = 'roll';
     fx(s, { t: 'turn', p: s.turn });
   }
@@ -226,6 +237,7 @@
     fx(s, { t: 'bankrupt', p, to: toPl ? to : -1 });
     log(s, `${pl.name} FALLISCE.${toPl ? ' Tutto passa a ' + toPl.name + '.' : ' Il Comune si riprende tutto.'} Resta solo la Graziella.`);
     if (checkWin(s)) return;
+    if (s.hire && s.hire.p === p) s.hire = null;
     if (p === s.turn) { s.debt = null; s.auction = null; nextTurn(s); }
   }
 
@@ -370,6 +382,29 @@
         if (!au.out.includes(p)) au.out.push(p);
         if (active(s).every((i) => i === au.lead || au.out.includes(i))) endAuction(s);
         return OK;
+      }
+      case 'hire': {
+        const h = s.hire; if (!mine || s.sub !== 'hire' || !h) return R('No');
+        const c = D.cards[h.deck][h.i], q = +a.to, t = P(s, q);
+        if (!t || t.out || q === p) return R('Scegli un avversario');
+        if (pl.cash < c.fee) return R('Non hai abbastanza reni');
+        if (c.job === 'jail' && t.jail) return R(`${t.name} è già in Zona Rossa`);
+        pl.cash -= c.fee; s.pot += c.fee; s.hire = null; s.sub = 'res';
+        fx(s, { t: 'hire', p, q, ce: c.ce, who: c.who, fee: c.fee }); log(s, `${pl.name} paga ${c.fee} reni a ${c.who} e lo manda da ${t.name}.`);
+        if (c.job === 'skip') { t.skip = (t.skip || 0) + 1; fx(s, { t: 'toast', p: q, bad: 1, x: `${t.name} è in botta: salterà il prossimo turno.` }); log(s, `${t.name} salterà il prossimo turno.`); }
+        else if (c.job === 'rob') { const m = Math.min(Math.max(0, t.cash), c.v); t.cash -= m; pl.cash += m; fx(s, { t: 'rent', p: q, to: p, amt: -m, why: 'scippo' }); log(s, `${c.who} scippano ${m} reni a ${t.name} e li portano a ${pl.name}.`); }
+        else if (c.job === 'wreck') {
+          let best = -1; for (const k in s.own) { const o = s.own[k]; if (o.o === q && o.h > 0 && (best < 0 || o.h > s.own[best].h)) best = +k; }
+          if (best >= 0) { s.own[best].h--; fx(s, { t: 'build', p: q, pos: best, h: s.own[best].h, up: 0 }); log(s, `${c.who} smonta una costruzione di ${t.name} in ${SP(best).n}.`); }
+          else { const m = Math.min(Math.max(0, t.cash), c.v); t.cash -= m; s.pot += m; fx(s, { t: 'cash', p: q, amt: -m, why: c.who }); log(s, `${c.who} alleggerisce ${t.name} di ${m} reni: finiscono nel cappello del Re.`); }
+        } else if (c.job === 'jail') { const ag = s.again; sendJail(s, q); s.again = ag; }
+        finish(s); return OK;
+      }
+      case 'nohire': {
+        const h = s.hire; if (!mine || s.sub !== 'hire' || !h) return R('No');
+        const c = D.cards[h.deck][h.i]; s.hire = null; s.sub = 'res';
+        fx(s, { t: 'toast', p, x: `${pl.name} manda via ${c.who}. Che persona per bene.` }); log(s, `${pl.name} manda via ${c.who}.`);
+        finish(s); return OK;
       }
       case 'end': {
         if (!mine || s.sub !== 'end') return R('No');

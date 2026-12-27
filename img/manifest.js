@@ -52,7 +52,8 @@ window.CIMG = {
   "blow": "img/carte/soffiatore.webp",
   "curse": "img/carte/bestemmiatore.webp",
   "king": "img/carte/re-della-panchina.webp",
-  "tony": "img/carte/tony.webp"
+  "tony": "img/carte/tony.webp",
+  "tox": "img/carte/drogato.webp"
  },
  "cardCell": {
   "imp": "img/caselle/imp.webp",
