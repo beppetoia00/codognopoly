@@ -42,7 +42,7 @@ body { overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #1a1020
 .cell.sb .ow { left: 0; right: 0; bottom: 0; height: .7em; } .cell.st .ow { left: 0; right: 0; top: 0; height: .7em; }
 .cell.sl .ow { left: 0; top: 0; bottom: 0; width: .7em; } .cell.sr .ow { right: 0; top: 0; bottom: 0; width: .7em; }
 .cell .owTok { position: absolute; font-size: 2em; line-height: 1; filter: drop-shadow(0 0 .2em #000); }
-.cell.sb .owTok { right: .15em; bottom: .5em; } .cell.st .owTok { right: .15em; top: .5em; } .cell.sl .owTok { left: .55em; bottom: .1em; } .cell.sr .owTok { right: .55em; bottom: .1em; }
+.cell.sb .owTok { right: .15em; bottom: .5em; } .cell.st .owTok { right: .15em; bottom: 1.7em; } .cell.sl .owTok { left: .55em; bottom: .1em; } .cell.sr .owTok { right: .55em; bottom: .1em; }
 .cell.owned { border-color: var(--oc); box-shadow: inset 0 0 2em color-mix(in srgb, var(--oc) 45%, transparent); }
 .cell.mort::after { content: 'IPOTECA'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 1.9em; font-weight: 700; letter-spacing: .1em; color: #fff;
   background: repeating-linear-gradient(-45deg, #000b 0 .5em, #300b .5em 1em); }
