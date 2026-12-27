@@ -10,7 +10,7 @@
   let autoJoined = false, armed = { key: '', t: 0 };
   const sure = (key) => { if (armed.key === key && Date.now() - armed.t < 3500) { armed = { key: '', t: 0 }; return true; } armed = { key, t: Date.now() }; toast('Sicuro? Tocca di nuovo per confermare'); return false; };
   const myId = U.pubId(k);
-  const SUSP = ['roll', 'move', 'card', 'jail', 'rent', 'pot', 'bankrupt'];
+  const SUSP = ['roll', 'move', 'card', 'jail', 'rent', 'pot', 'bankrupt', 'swap', 'gather', 'all', 'jump'];
   const MANAGE = ['roll', 'end', 'debt'];
   let net = null, S = null, me = -1, tab = 'game', pendT = 0, waiting = false, lockUntil = 0, lastFx = -1, aucEnd = 0, pickTok = -1, sheetPos = -1, lastCash = null, wasMyTurn = false, gotState = false;
   const draft = { to: -1, g: { cash: 0, props: [], cards: 0 }, r: { cash: 0, props: [], cards: 0 } };

@@ -3,7 +3,7 @@
   const D = (typeof module !== 'undefined' && module.exports) ? require('./data.js') : root.CDATA;
   const N = D.N;
 
-  const DUR = { roll: 1900, jump: 1000, card: 4300, rent: 1500, cash: 900, buy: 1300, build: 1000, jail: 1700, toast: 1300, bankrupt: 3200, win: 500, pot: 1800, turn: 700, trade: 1800 };
+  const DUR = { roll: 1900, jump: 1000, card: 4300, rent: 1500, cash: 900, buy: 1300, build: 1000, jail: 1700, toast: 1300, bankrupt: 3200, win: 500, pot: 1800, turn: 700, trade: 1800, swap: 1900, gather: 2400, all: 1700 };
   function dur(f) {
     if (f.t === 'move') return Math.abs(f.n) * 240 + 400;
     if (f.t === 'build') return f.up ? (f.h === 5 ? 3500 : 2600) : 1800; // il cantiere si deve vedere
@@ -122,6 +122,67 @@
         const others = active(s).filter((x) => x !== p);
         if (c.v > 0) { let tot = 0; others.forEach((o) => { const a = Math.min(P(s, o).cash, c.v); P(s, o).cash -= a; tot += a; }); pl.cash += tot; fx(s, { t: 'cash', p, amt: tot, why: 'carta' }); }
         else charge(s, p, -c.v * others.length, 'each', 'carta', -c.v);
+        break;
+      }
+      /* ---- imprevisti speciali ---- */
+      case 'swap': {
+        const cand = active(s).filter((x) => x !== p && !P(s, x).jail);
+        if (!cand.length) { fx(s, { t: 'toast', p, x: 'Nessuno con cui scambiarsi: sono tutti in Zona Rossa.' }); break; }
+        const q = cand[Math.floor(s._rng() * cand.length)], a = pl.pos, b = P(s, q).pos;
+        pl.pos = b; P(s, q).pos = a; fx(s, { t: 'swap', p, q, a, b }); log(s, `${pl.name} e ${nm(s, q)} si scambiano di posto.`);
+        break;
+      }
+      case 'allto': {
+        const who = active(s).filter((x) => !P(s, x).jail); who.forEach((x) => { P(s, x).pos = c.v; });
+        fx(s, { t: 'gather', p, pos: c.v, who }); log(s, `Tutti a: ${SP(c.v).n}.`);
+        break;
+      }
+      case 'allpay': {
+        let tot = 0; active(s).forEach((x) => { const a = Math.min(P(s, x).cash, c.v); P(s, x).cash -= a; tot += a; }); s.pot += tot;
+        fx(s, { t: 'all', p, amt: c.v }); log(s, `Tutti pagano ${c.v} reni: ${tot} finiscono nel cappello del Re.`);
+        break;
+      }
+      case 'tele': {
+        const ok = []; D.spaces.forEach((x, i) => { if (i !== pl.pos && x.t !== 'card' && x.t !== 'gojail') ok.push(i); });
+        pl.pos = ok[Math.floor(s._rng() * ok.length)]; fx(s, { t: 'jump', p, to: pl.pos }); log(s, `${pl.name} si risveglia a: ${SP(pl.pos).n}.`);
+        if (depth < 3) land(s, p, diceSum, depth + 1);
+        break;
+      }
+      case 'steal': case 'robin': case 'potpoor': {
+        const act = active(s), by = (dir, list) => list.slice().sort((x, y) => dir * (P(s, x).cash - P(s, y).cash))[0];
+        if (c.k === 'steal') {
+          const rich = by(-1, act.filter((x) => x !== p)); if (rich == null) break;
+          const a = Math.min(P(s, rich).cash, c.v); P(s, rich).cash -= a; pl.cash += a;
+          fx(s, { t: 'rent', p: rich, to: p, amt: -a, why: 'carta' }); log(s, `${nm(s, rich)} allunga ${a} reni a ${pl.name}.`);
+        } else if (c.k === 'robin') {
+          const rich = by(-1, act), poor = by(1, act);
+          if (rich === poor || P(s, rich).cash === P(s, poor).cash) { fx(s, { t: 'toast', p, x: 'Siete tutti poveri uguali: non paga nessuno.' }); break; }
+          const a = Math.min(P(s, rich).cash, c.v); P(s, rich).cash -= a; P(s, poor).cash += a;
+          fx(s, { t: 'rent', p: rich, to: poor, amt: -a, why: 'patrimoniale' }); log(s, `Patrimoniale: ${nm(s, rich)} versa ${a} reni a ${nm(s, poor)}.`);
+        } else {
+          const poor = by(1, act);
+          if (s.pot > 0) { const a = s.pot; s.pot = 0; P(s, poor).cash += a; fx(s, { t: 'pot', p: poor, amt: a }); log(s, `Il Re rovescia il cappello in testa a ${nm(s, poor)}: +${a} reni.`); }
+          else fx(s, { t: 'toast', p, x: 'Il cappello del Re è vuoto. Il Re si commuove lo stesso.' });
+        }
+        break;
+      }
+      case 'pct': {
+        const a = Math.floor(pl.cash * c.v / 1000) * 10;
+        if (a > 0) charge(s, p, a, -1, 'carta'); else fx(s, { t: 'toast', p, x: `${pl.name} non ha niente da farsi pignorare.` });
+        break;
+      }
+      case 'lotto': if (s._rng() < 0.5) gain(s, p, c.v, 'Gratta e Vinci'); else charge(s, p, c.lose, -1, 'Gratta e Vinci'); break;
+      case 'ruspa': {
+        let best = -1; for (const k in s.own) { const o = s.own[k]; if (o.o === p && o.h > 0 && (best < 0 || o.h > s.own[best].h)) best = +k; }
+        if (best < 0) { gain(s, p, c.v, 'onestà involontaria'); break; }
+        s.own[best].h--; fx(s, { t: 'build', p, pos: best, h: s.own[best].h, up: 0 }); log(s, `La ruspa del Comune demolisce in ${SP(best).n}.`);
+        break;
+      }
+      case 'inherit': {
+        const free = []; D.spaces.forEach((x, i) => { if (isProp(i) && !s.own[i]) free.push(i); });
+        if (!free.length) { gain(s, p, 100, 'eredità in contanti'); break; }
+        const pos = free[Math.floor(s._rng() * free.length)]; s.own[pos] = { o: p, h: 0, m: false };
+        fx(s, { t: 'buy', p, pos, amt: 0, gift: 1 }); log(s, `${pl.name} eredita ${SP(pos).n}. Gratis, a parte il lutto.`);
         break;
       }
     }

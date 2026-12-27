@@ -74,6 +74,7 @@
     bad() { [311, 294, 277, 196].forEach((f, i) => this.tone(f, i * 0.2, i === 3 ? 0.6 : 0.19, 'sawtooth', 0.07, i === 3 ? 150 : f * 0.97)); },
     card() { this.noise(0, 0.4, 0.2, 500, 3500, 2); this.tone(659, 0.35, 0.25, 'sine', 0.1); this.tone(622, 0.55, 0.6, 'sine', 0.1); },
     mystic() { [72, 76, 79, 84, 88, 91].forEach((m, i) => this.tone(mtof(m), i * 0.09, 0.9, 'sine', 0.07)); },
+    bell(t) { [[110, 0.5], [220, 0.35], [277, 0.16], [330, 0.1], [554, 0.05]].forEach(([f, v]) => this.tone(f, t || 0, 2.2, 'sine', v * 0.4)); this.noise(t || 0, 0.05, 0.2, 900); },
     bleep(t, d) { this.tone(1000, t || 0, d || 0.3, 'sine', 0.13, 1000); },
     king() { [60, 64, 67, 72].forEach((m, i) => this.tone(mtof(m), i * 0.14, i === 3 ? 0.7 : 0.16, 'square', 0.05)); },
     jail() { for (let i = 0; i < 4; i++) this.tone(i % 2 ? 580 : 760, i * 0.22, 0.22, 'square', 0.06); this.tone(90, 0.95, 0.5, 'square', 0.14, 50); this.noise(0.95, 0.35, 0.4, 2600, 400, 4); },

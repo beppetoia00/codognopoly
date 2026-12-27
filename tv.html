@@ -10,13 +10,13 @@
 </head>
 <body>
 <div id="app">
-  <aside id="left">
-    <div class="sideTitle">GIOCATORI</div>
-    <div id="players"></div>
-  </aside>
-  <main id="boardWrap">
-    <div id="board">
-      <div id="center">
+  <div id="board">
+    <div id="center">
+      <aside id="left">
+        <div class="sideTitle">GIOCATORI</div>
+        <div id="players"></div>
+      </aside>
+      <div id="mid">
         <div id="logo"><div class="logoTxt creep">COD<span class="sk">💀</span>GNOPOLY</div><div class="tag">LA BASSA NON PERDONA</div></div>
         <div id="diceBox"><div id="diceSum"></div></div>
         <div id="status"></div>
@@ -24,21 +24,21 @@
         <div class="deck imp"><span>💥</span><b>IMPREVISTI</b></div>
         <div class="deck voc"><span>🗣️</span><b>VOCI DI PAESE</b></div>
         <div id="banner"></div>
-        <div id="site" class="hidden"></div>
-        <div id="cardBox" class="hidden"><div class="cardIn"><div class="cardDeck"></div><div class="cardTxt"></div><div class="cardWho"></div></div></div>
       </div>
-      <div id="tokens"></div>
-      <div id="fxLayer"></div>
+      <aside id="right">
+        <div class="joinBox"><div id="qrSmall"></div><div><div class="mutl">ENTRA COL TELEFONO</div><div id="roomSmall" class="room"></div><div id="net" class="mutl"></div></div></div>
+        <div class="potBox"><span>👑 CAPPELLO DEL RE</span><b id="pot"></b></div>
+        <div id="tradeBox" class="hidden"></div>
+        <div class="sideTitle">CRONACA NERA</div>
+        <div id="log"></div>
+        <div class="tvBtns"><button id="bMusic" title="Musica">🎵</button><button id="bSound" title="Effetti sonori">🔊</button><input id="vol" type="range" min="0" max="100" title="Volume"><button id="bFull" title="Schermo intero">⛶</button><button id="bNew">Nuova partita</button></div>
+      </aside>
+      <div id="site" class="hidden"></div>
+      <div id="cardBox" class="hidden"><div class="cardIn"><div class="cardDeck"></div><div class="cardTxt"></div><div class="cardWho"></div></div></div>
     </div>
-  </main>
-  <aside id="right">
-    <div class="joinBox"><div id="qrSmall"></div><div><div class="mutl">ENTRA COL TELEFONO</div><div id="roomSmall" class="room"></div><div id="net" class="mutl"></div></div></div>
-    <div class="potBox">👑 CAPPELLO DEL RE <b id="pot"></b></div>
-    <div id="tradeBox" class="hidden"></div>
-    <div class="sideTitle">CRONACA NERA</div>
-    <div id="log"></div>
-    <div class="tvBtns"><button id="bMusic" title="Musica">🎵</button><button id="bSound" title="Effetti sonori">🔊</button><input id="vol" type="range" min="0" max="100" title="Volume"><button id="bFull" title="Schermo intero">⛶</button><button id="bNew">Nuova partita</button></div>
-  </aside>
+    <div id="tokens"></div>
+    <div id="fxLayer"></div>
+  </div>
 </div>
 
 <div id="lobby" class="overlay">

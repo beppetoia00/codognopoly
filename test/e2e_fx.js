@@ -43,6 +43,16 @@ const SH = process.env.SHOTS || '/tmp/claude-0/s/194074681208/scratchpad/shots/'
   await tv.evaluate(() => { const r = Math.random; Math.random = () => 0; window.__tv.act(1, { t: 'roll' }); Math.random = r; });
   await tv.waitForTimeout(1900 + 880 + 2000); await shot('fx_curse');
   console.log('card', JSON.stringify(await tv.evaluate(() => window.__tv.S.card)));
+  // imprevisti speciali: tutti al Cimitero, scambio di posto
+  const special = async (k, name, waits) => {
+    await tv.waitForTimeout(5200);
+    await tv.evaluate((kk) => { const S = window.__tv.S, i = CDATA.cards.imp.findIndex((c) => c.k === kk); S.turn = 1; S.sub = 'roll'; S.again = false; S.dbl = 0; S.players[1].pos = 10; S.players[1].jail = 0; S.decks.imp = [i, i]; S.card = null; window.__tv.renderAll();
+      const r = Math.random; Math.random = () => 0; window.__tv.act(1, { t: 'roll' }); Math.random = r; }, k);
+    for (const [ms, tag] of waits) { await tv.waitForTimeout(ms); await shot('fx_' + name + tag); }
+  };
+  await special('allto', 'gather', [[1900 + 880 + 1500, '_card'], [3900, '_fly']]);
+  await special('swap', 'swap', [[1900 + 880 + 4300 + 1100, '']]);
+  console.log('posizioni dopo lo scambio', JSON.stringify(await tv.evaluate(() => window.__tv.S.players.map((p) => p.pos))));
   console.log('errors', errs.length, errs.slice(0, 5));
   await br.close();
 })();

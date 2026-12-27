@@ -16,11 +16,11 @@
     return xyCache[i];
   }
   window.addEventListener('resize', () => { xyCache = null; if (S) placeTokens(); });
-  // Posti per più pedine sulla stessa casella (fino a 8), in % del tabellone.
+  // Posti per più pedine sulla stessa casella (fino a 8), in unità del tabellone (em) dal centro della casella.
   const SLOTS = {
-    corner: [[-3, -2.8], [3, -2.8], [-3, 2.8], [3, 2.8], [0, 0], [0, -4.4], [0, 4.4], [-4.4, 0]],
-    tall: [[-1.9, -1], [1.9, -1], [-1.9, 2.3], [1.9, 2.3], [-1.9, -4.2], [1.9, -4.2], [-1.9, 5], [1.9, 5]],
-    wide: [[-1.6, -1.8], [1.6, -1.8], [-1.6, 1.9], [1.6, 1.9], [-4.6, -1.8], [4.6, -1.8], [-4.6, 1.9], [4.6, 1.9]],
+    corner: [[-2.6, -2.6], [2.6, -2.6], [-2.6, 2.6], [2.6, 2.6], [-7.6, -2.6], [7.6, -2.6], [-7.6, 2.6], [7.6, 2.6]],
+    tall: [[-2.1, -1.2], [2.1, -1.2], [-2.1, 3.3], [2.1, 3.3], [-6, -1.2], [6, -1.2], [-6, 3.3], [6, 3.3]],
+    wide: [[-2.3, -1.9], [2.3, -1.9], [-2.3, 1.9], [2.3, 1.9], [-6.9, -1.9], [6.9, -1.9], [-6.9, 1.9], [6.9, 1.9]],
   };
   const slotsFor = (pos) => { const sd = sideOf(pos); return sd === 'corner' ? SLOTS.corner : (sd === 'sb' || sd === 'st' ? SLOTS.tall : SLOTS.wide); };
 
@@ -46,7 +46,7 @@
         el.className = 'cell';
         el.innerHTML = `<div class="bd"><div class="ic">${sp.e}</div><div class="nm">${U.esc(sp.n)}</div>${i === 0 ? `<div class="pr">+${U.M(D.SALARY)}</div>` : ''}</div>`;
       }
-      el.classList.add(sideOf(i));
+      el.classList.add(sideOf(i)); if (el.querySelector('.ic')) el.classList.add('hasIc');
       board.appendChild(el); cells[i] = el;
     });
     const db = $('#diceBox'); dice = [U.makeDie(), U.makeDie()]; dice.forEach((d) => db.insertBefore(d, $('#diceSum'))); U.setDie(dice[0], 6); U.setDie(dice[1], 6);
@@ -98,12 +98,12 @@
       const pos = shownPos[i] != null ? shownPos[i] : pl.pos; (per[pos] = per[pos] || []).push(i);
       el.classList.toggle('out', !!pl.out); el.classList.toggle('jailed', pl.jail > 0 && pos === D.JAIL && !fxRunning);
       el.classList.toggle('cur', i === S.turn && S.phase === 'play' && !fxRunning);
-      el.classList.toggle('fly', flyP === i);
+      el.classList.toggle('fly', Array.isArray(flyP) ? flyP.includes(i) : flyP === i);
     });
     layer.querySelectorAll('.tok').forEach((el) => { if (+el.dataset.p >= S.players.length) el.remove(); });
     for (const pos in per) per[pos].forEach((i, k) => {
-      const [x, y] = cellXY(+pos), sl = slotsFor(+pos), o = per[pos].length === 1 ? [0, 0.6] : sl[k % sl.length];
-      const el = layer.querySelector(`[data-p="${i}"]`); el.style.left = (x + o[0]) + '%'; el.style.top = (y + o[1]) + '%';
+      const [x, y] = cellXY(+pos), sl = slotsFor(+pos), o = per[pos].length === 1 ? [0, 0.5] : sl[k % sl.length];
+      const el = layer.querySelector(`[data-p="${i}"]`); el.style.left = `calc(${x.toFixed(3)}% + ${o[0]}em)`; el.style.top = `calc(${y.toFixed(3)}% + ${o[1]}em)`;
     });
   }
   function whoTag(i) { const pl = S.players[i]; return `<span class="who" style="background:${pl.color}">${U.tokE(pl.tok)} ${U.esc(pl.name)}</span>`; }
@@ -240,7 +240,16 @@
       case 'cash': if (f.amt >= 0) { Snd.coin(); banner(`${nmH} incassa ${U.M(f.amt)}${f.why ? ' · ' + U.esc(f.why) : ''}`, 'good', d + 300); floatAt(shownPos[f.p], '+' + U.fmt(f.amt), 'pos'); }
         else { Snd.bad(); banner(`${nmH} paga ${U.M(-f.amt)}${f.why ? ' · ' + U.esc(f.why) : ''}`, 'bad', d + 300); floatAt(shownPos[f.p], '−' + U.fmt(-f.amt), 'neg'); } break;
       case 'pot': Snd.win(); banner(`👑 ${nmH} si prende il cappello del Re: ${U.M(f.amt)}`, 'good', d); floatAt(D.POT, '+' + U.fmt(f.amt), 'pos'); break;
-      case 'buy': if (f.auc) { Snd.gavel(); setTimeout(() => Snd.coin(), 450); } else Snd.register(); renderBoard(); flash(f.pos); banner(`${nmH} ${f.auc ? 'vince l\'asta:' : 'compra'} <b>${U.esc(D.spaces[f.pos].n)}</b> per ${U.M(f.amt)}`, 'good', d); break;
+      case 'swap': { const q = S.players[f.q]; Snd.blow(); quake(350); shownPos[f.p] = f.b; shownPos[f.q] = f.a; placeTokens([f.p, f.q]); setTimeout(() => { flash(f.a); flash(f.b); ring(f.a, q.color); ring(f.b, pl.color); Snd.land(); }, 900);
+        banner(`🔀 ${nmH} e <b style="color:${q.color}">${U.tokE(q.tok)} ${U.esc(q.name)}</b> si scambiano di posto`, '', d); break; }
+      case 'gather': { [0, 0.75, 1.5].forEach((t) => Snd.bell(t)); f.who.forEach((x) => { shownPos[x] = f.pos; }); placeTokens(f.who); setTimeout(() => { flash(f.pos); quake(400); Snd.thud(); }, 900);
+        banner(`⚰️ TUTTI a <b>${U.esc(D.spaces[f.pos].n)}</b>`, 'bad', d); break; }
+      case 'all': Snd.bad(); S.players.forEach((x, i) => { if (!x.out) floatAt(shownPos[i], '−' + U.fmt(f.amt), 'neg'); }); setTimeout(() => { Snd.coin(); floatAt(D.POT, '👑', 'pos'); flash(D.POT); renderBoard(); }, 700);
+        banner(`💸 TUTTI pagano ${U.M(f.amt)}: finiscono nel cappello del Re`, 'bad', d); break;
+      case 'jump': Snd.blow(); shownPos[f.p] = f.to; placeTokens(f.p); setTimeout(() => { flash(f.to); ring(f.to, pl.color); Snd.land(); }, 850);
+        banner(`🥴 ${nmH} si risveglia a <b>${U.esc(D.spaces[f.to].n)}</b>`, '', d); break;
+      case 'buy': if (f.gift) { Snd.bell(0); setTimeout(() => Snd.coin(), 500); renderBoard(); flash(f.pos); banner(`⚰️ ${nmH} eredita <b>${U.esc(D.spaces[f.pos].n)}</b>. Gratis, a parte il lutto.`, 'good', d); break; }
+        if (f.auc) { Snd.gavel(); setTimeout(() => Snd.coin(), 450); } else Snd.register(); renderBoard(); flash(f.pos); banner(`${nmH} ${f.auc ? 'vince l\'asta:' : 'compra'} <b>${U.esc(D.spaces[f.pos].n)}</b> per ${U.M(f.amt)}`, 'good', d); break;
       case 'build': {
         banner(f.up ? (f.h === 5 ? `🏭 ${nmH} tira su un ECOMOSTRO in ${U.esc(D.spaces[f.pos].n)}` : `🏠 ${nmH}: abuso edilizio in ${U.esc(D.spaces[f.pos].n)}`) : `🔨 ${nmH} demolisce in ${U.esc(D.spaces[f.pos].n)}`, f.up ? 'good' : '', d); await buildScene(f); break; }
       case 'toast': if (f.bad) Snd.bad(); banner(U.esc(f.x), f.bad ? 'bad' : '', d + 400); break;

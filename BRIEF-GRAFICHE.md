@@ -83,41 +83,41 @@ Il prezzo è in reni. La colonna «Battuta» è il testo che compare nel gioco: 
 
 | N. | Nome | Tipo | Gruppo · colore | Prezzo | Battuta | Idea per l'illustrazione | File |
 |---|---|---|---|---|---|---|---|
-| 0 | **LE POSTE** | Partenza (angolo) | — | +200 | «Passi di qui e ritiri la pensione della nonna.» | Ufficio postale di paese con cassetta rossa delle lettere; coda infinita di vecchiette-scheletro col numerino in mano. | `caselle/00-le-poste.png` |
-| 1 | **Maiocca** | Via | Le Frazioni · #a1887f | 60 | «Tre case, un cane, zero campo. Il cane sta meglio di te.» | Tre casette nella nebbia in mezzo ai campi; un cane seduto fissa un telefono senza campo. | `caselle/01-maiocca.png` |
+| 0 | **LE POSTE** | Partenza (angolo) | — | +200 | «Passi di qui e ritiri la pensione della nonna. Che lei lo sappia o no.» | Ufficio postale di paese con cassetta rossa delle lettere; coda infinita di vecchiette-scheletro col numerino in mano. | `caselle/00-le-poste.png` |
+| 1 | **Maiocca** | Via | Le Frazioni · #a1887f | 60 | «Tre case, un cane, zero campo. Se muori ti trovano a primavera.» | Tre casette nella nebbia in mezzo ai campi; un cane seduto fissa un telefono senza campo. | `caselle/01-maiocca.png` |
 | 2 | **La Cucca** | Via | Le Frazioni · #a1887f | 60 | «Frazione vera, nome vero. Smettila di ridere.» | Cartello stradale storto in mezzo al mais, un corvo appollaiato sopra che ride. | `caselle/02-la-cucca.png` |
 | 3 | **Voci di Paese** | Carta | — | — | — | Vedi «Carte»: una sola immagine per tutte e 3 le caselle Voci di Paese. | `caselle/carta-voci.png` |
 | 4 | **Triulza** | Via | Le Frazioni · #a1887f | 80 | «Est o ovest? Non lo sa nemmeno chi ci abita.» | Bivio in campagna con due frecce che puntano in direzioni opposte; spaventapasseri confuso che si gratta la testa. | `caselle/04-triulza.png` |
 | 5 | **Lidl di via Da Vinci** | Supermercato | — | 200 | «Entri per il pane, esci con una saldatrice.» | Discount generico (NESSUN logo reale): carrello della spesa con dentro una baguette e una saldatrice. | `caselle/05-lidl-di-via-da-vinci.png` |
-| 6 | **TARI** | Tassa | — | paga 100 | «Paghi i rifiuti. I rifiuti restano.» | Bidone della spazzatura strapieno con mosche e una bolletta che svolazza. | `caselle/06-tari.png` |
+| 6 | **TARI** | Tassa | — | paga 100 | «Paghi i rifiuti. I rifiuti restano. Come i parenti dopo il funerale.» | Bidone della spazzatura strapieno con mosche e una bolletta che svolazza. | `caselle/06-tari.png` |
 | 7 | **Via Borsa** | Via | Villaggio San Biagio · #26c6da | 100 | «Quotata in Borsa solo di nome.» | Targa di una via e un grafico di borsa che precipita; valigetta aperta e vuota con una ragnatela. | `caselle/07-via-borsa.png` |
-| 8 | **Il Sottopasso al Buio** | Via | Villaggio San Biagio · #26c6da | 100 | «Lampadine fulminate da dieci anni. Atmosfera garantita.» | Sottopasso ferroviario buio, lampione fulminato, due occhi che brillano nell'ombra. | `caselle/08-il-sottopasso-al-buio.png` |
+| 8 | **Il Sottopasso al Buio** | Via | Villaggio San Biagio · #26c6da | 100 | «Lampadine fulminate da dieci anni. Entri in due, esci quando ti ritrovano.» | Sottopasso ferroviario buio, lampione fulminato, due occhi che brillano nell'ombra. | `caselle/08-il-sottopasso-al-buio.png` |
 | 9 | **Oltre la Ferrovia** | Via | Villaggio San Biagio · #26c6da | 120 | «Villaggio San Biagio: oltre i binari c'è vita. Dicono.» | Passaggio a livello con le sbarre abbassate; dall'altra parte dei binari un gruppo di case, treno fantasma che passa. | `caselle/09-oltre-la-ferrovia.png` |
 | 10 | **ZONA ROSSA** | Prigione (angolo) | — | — | «Solo di passaggio (con autocertificazione).» | Transenne bianche e rosse, nastro segnaletico, cartello di zona chiusa; un foglio di autocertificazione che vola. (È la «prigione» del gioco.) | `caselle/10-zona-rossa.png` |
-| 11 | **Via Ugo Bassi** | Via | Villaggio San Giorgio · #ec407a | 140 | «Chiesa di San Giorgio e casa di riposo: comodo, tutto vicino.» | Chiesetta di quartiere accanto a una casa di riposo con sedia a dondolo sul portico. | `caselle/11-via-ugo-bassi.png` |
+| 11 | **Via Ugo Bassi** | Via | Villaggio San Giorgio · #ec407a | 140 | «Chiesa e casa di riposo a venti metri: per il funerale non serve nemmeno la macchina.» | Chiesetta di quartiere accanto a una casa di riposo con sedia a dondolo sul portico. | `caselle/11-via-ugo-bassi.png` |
 | 12 | **Imprevisto** | Carta | — | — | — | Vedi «Carte»: una sola immagine per tutte e 3 le caselle Imprevisto. | `caselle/carta-imprevisto.png` |
 | 13 | **Via Galiverta 27** | Via | Villaggio San Giorgio · #ec407a | 140 | «Il civico più famoso del Villaggio. Citofonare ore pasti.» | Palazzina di quartiere con un citofono gigantesco e il numero civico 27 illuminato al neon. | `caselle/13-via-galiverta-27.png` |
 | 14 | **Via Belloni** | Via | Villaggio San Giorgio · #ec407a | 160 | «San Giorgio ha ucciso il drago. La noia è sopravvissuta.» | San Giorgio in armatura seduto, annoiato, sul drago sconfitto: sbadiglia guardando l'orologio. | `caselle/14-via-belloni.png` |
-| 15 | **Bar Sport** | Bar / trattoria | — | 150 | «Bianchino alle 8, verità assolute alle 9.» | Bancone di bar di paese con un bicchiere di bianco; vecchietti-scheletro che giocano a carte. | `caselle/15-bar-sport.png` |
-| 16 | **Conad** | Supermercato | — | 200 | «Il posto dove incontri tutti quelli che volevi evitare.» | Supermercato generico (NESSUN logo reale): due clienti nascosti dietro ai carrelli per non salutarsi. | `caselle/16-conad.png` |
-| 17 | **Viale Trivulzio** | Via | Zona Stazione · #ff9800 | 180 | «Buio e deserto dopo il tramonto. Ideale per ripensare ai propri errori.» | Viale alberato deserto di notte, un solo lampione acceso, foglie secche. | `caselle/17-viale-trivulzio.png` |
+| 15 | **Bar Sport** | Bar / trattoria | — | 150 | «Bianchino alle 8, verità assolute alle 9, cirrosi con calma.» | Bancone di bar di paese con un bicchiere di bianco; vecchietti-scheletro che giocano a carte. | `caselle/15-bar-sport.png` |
+| 16 | **Conad** | Supermercato | — | 200 | «Il posto dove incontri tutti quelli che volevi evitare. Anche quelli che credevi morti.» | Supermercato generico (NESSUN logo reale): due clienti nascosti dietro ai carrelli per non salutarsi. | `caselle/16-conad.png` |
+| 17 | **Viale Trivulzio** | Via | Zona Stazione · #ff9800 | 180 | «Buio e deserto dopo il tramonto. Ideale per ripensare ai propri errori, o per commetterne di nuovi.» | Viale alberato deserto di notte, un solo lampione acceso, foglie secche. | `caselle/17-viale-trivulzio.png` |
 | 18 | **La Stazione** | Via | Zona Stazione · #ff9800 | 180 | «Treno per Milano: in ritardo dal 1860.» | Piccola stazione di provincia; tabellone con «RITARDO: 160 anni»; scheletro con valigia e ragnatele che aspetta. | `caselle/18-la-stazione.png` |
 | 19 | **Quartiere Fiera** | Via | Zona Stazione · #ff9800 | 200 | «Viale Medaglie d'Oro. Le vacche vincono premi. Tu no.» | Vacca con coccarda da primo premio su un podio, davanti a un padiglione fieristico. | `caselle/19-quartiere-fiera.png` |
 | 20 | **LA PANCHINA DEL RE** | Sosta / montepremi (angolo) | — | — | «Chi si siede accanto al Re prende tutto il cappello.» | Panchina del parco con una corona appoggiata e un cappello pieno di monete accanto. (È la casella dove si incassa il montepremi.) | `caselle/20-la-panchina-del-re.png` |
-| 21 | **Viale Marconi** | Via | Ultima Fermata · #ef5350 | 220 | «Sirene di ambulanza incluse nel prezzo.» | Ambulanza che sfreccia su un viale con la sirena accesa. | `caselle/21-viale-marconi.png` |
-| 22 | **Ospedale Civico** | Via | Ultima Fermata · #ef5350 | 220 | «Entri per un'unghia, esci dopo 9 ore con un'altra malattia.» | Pronto soccorso: sala d'attesa con scheletro che tiene il numerino 847 e ragnatele sul display. | `caselle/22-ospedale-civico.png` |
+| 21 | **Viale Marconi** | Via | Ultima Fermata · #ef5350 | 220 | «Sirene di ambulanza incluse nel prezzo. Se si spengono a metà viale, è peggio.» | Ambulanza che sfreccia su un viale con la sirena accesa. | `caselle/21-viale-marconi.png` |
+| 22 | **Ospedale Civico** | Via | Ultima Fermata · #ef5350 | 220 | «Entri per un'unghia, esci dopo 9 ore. In orizzontale.» | Pronto soccorso: sala d'attesa con scheletro che tiene il numerino 847 e ragnatele sul display. | `caselle/22-ospedale-civico.png` |
 | 23 | **Voci di Paese** | Carta | — | — | — | Vedi «Carte»: una sola immagine per tutte e 3 le caselle Voci di Paese. | `caselle/carta-voci.png` |
-| 24 | **Il Cimitero** | Via | Ultima Fermata · #ef5350 | 240 | «L'unico quartiere dove i vicini non si lamentano mai.» | Cancello del cimitero di notte con la luna; lapidi ordinate e tranquillissime. | `caselle/24-il-cimitero.png` |
+| 24 | **Il Cimitero** | Via | Ultima Fermata · #ef5350 | 240 | «L'unico quartiere dove i vicini non si lamentano mai. Prima o poi ci compri casa anche tu.» | Cancello del cimitero di notte con la luna; lapidi ordinate e tranquillissime. | `caselle/24-il-cimitero.png` |
 | 25 | **Super di viale Aldo Moro** | Supermercato | — | 200 | «Carrello con la ruota storta, di serie.» | Carrello della spesa con una ruota storta che se ne va per conto suo. | `caselle/25-super-di-viale-aldo-moro.png` |
-| 26 | **Viale Gandolfi** | Via | Il Passeggio · #ffee58 | 260 | «Strisce pedonali puramente decorative.» | Strisce pedonali con una sagoma di gesso disegnata sopra. | `caselle/26-viale-gandolfi.png` |
+| 26 | **Viale Gandolfi** | Via | Il Passeggio · #ffee58 | 260 | «Strisce pedonali puramente decorative. Come i fiori che ti portano dopo.» | Strisce pedonali con una sagoma di gesso disegnata sopra. | `caselle/26-viale-gandolfi.png` |
 | 27 | **Imprevisto** | Carta | — | — | — | Vedi «Carte»: una sola immagine per tutte e 3 le caselle Imprevisto. | `caselle/carta-imprevisto.png` |
 | 28 | **Via Cabrini** | Via | Il Passeggio · #ffee58 | 280 | «Santa Cabrini è partita da qui per l'America. Un motivo ci sarà.» | Valigia di cartone sul molo e transatlantico in partenza verso l'America. | `caselle/28-via-cabrini.png` |
-| 29 | **Trattoria della Bassa** | Bar / trattoria | — | 150 | «Cotechino a luglio. Il cardiologo ringrazia.» | Tavola con tovaglia a quadri, piatto di cotechino fumante e termometro che segna 40 gradi. | `caselle/29-trattoria-della-bassa.png` |
+| 29 | **Trattoria della Bassa** | Bar / trattoria | — | 150 | «Cotechino a luglio. Il cardiologo ringrazia, le pompe funebri pure.» | Tavola con tovaglia a quadri, piatto di cotechino fumante e termometro che segna 40 gradi. | `caselle/29-trattoria-della-bassa.png` |
 | 30 | **POSTO DI BLOCCO** | Vai in prigione (angolo) | — | — | ««Dove sta andando?» Dritto in Zona Rossa.» | Auto di pattuglia generica (nessuno stemma reale), paletta alzata e torcia puntata in faccia. (È la casella «vai in prigione».) | `caselle/30-posto-di-blocco.png` |
 | 31 | **Via Vittorio Emanuele** | Via | Il Centro · #5fd68a | 300 | «Passeggio, vetrine e sguardi che ti giudicano.» | Via elegante con vetrine; i manichini ti seguono con lo sguardo e ti giudicano. | `caselle/31-via-vittorio-emanuele.png` |
 | 32 | **Via Roma** | Via | Il Centro · #5fd68a | 300 | «ZTL: la telecamera ti ha già visto.» | Telecamera della ZTL con un grande occhio al posto dell'obiettivo e flash che scatta. | `caselle/32-via-roma.png` |
 | 33 | **Voci di Paese** | Carta | — | — | — | Vedi «Carte»: una sola immagine per tutte e 3 le caselle Voci di Paese. | `caselle/carta-voci.png` |
-| 34 | **Parco delle Rimembranze** | Via | Il Centro · #5fd68a | 320 | «Panchine, piccioni e pensionati che ricordano tutto. Soprattutto i fatti tuoi.» | Parco con panchine, piccioni e pensionati che osservano tutto col binocolo. | `caselle/34-parco-delle-rimembranze.png` |
+| 34 | **Parco delle Rimembranze** | Via | Il Centro · #5fd68a | 320 | «Panchine, piccioni e pensionati che ricordano tutto. Soprattutto i fatti tuoi, e li diranno al tuo funerale.» | Parco con panchine, piccioni e pensionati che osservano tutto col binocolo. | `caselle/34-parco-delle-rimembranze.png` |
 | 35 | **Il Mercato in Piazza** | Supermercato | — | 200 | «Tre mutande, cinque reni. Un affare.» | Bancarella del mercato con mutande appese e cartello «3 × 5». | `caselle/35-il-mercato-in-piazza.png` |
 | 36 | **MULTA ZTL** | Tassa | — | paga 150 | «Via Roma ti ha fotografato. Sei venuto male.» | Foto di un'auto scattata dall'autovelox, incorniciata come una foto segnaletica, con verbale. | `caselle/36-multa-ztl.png` |
 | 37 | **Piazza XX Settembre** | Via | Codogno Bene · #b388ff | 360 | «Bellissima. Attenzione al soffiatore.» | Piazza con portici e chiesa; nuvola di foglie sollevata da un soffiatore. | `caselle/37-piazza-xx-settembre.png` |
@@ -126,7 +126,7 @@ Il prezzo è in reni. La colonna «Battuta» è il testo che compare nel gioco: 
 
 ## 6. Carte
 
-Due mazzi da 17 carte. I testi li mette il gioco: servono **i due dorsi**, **le due icone-casella** e **i tre personaggi**.
+Due mazzi da 26 carte. I testi li mette il gioco: servono **i due dorsi**, **le due icone-casella** e **i tre personaggi**.
 
 - **Imprevisti** (rosso): dorso con un fulmine, un gatto nero e un punto esclamativo. Icona-casella: esplosione da fumetto.
 - **Voci di Paese** (verde acido): dorso con una tendina scostata e un occhio che spia, bocche che sussurrano. Icona-casella: megafono o bocca che parla all'orecchio.
@@ -141,43 +141,61 @@ Due mazzi da 17 carte. I testi li mette il gioco: servono **i due dorsi**, **le 
 
 **Imprevisti**
 
-1. La Signora del Soffiatore ti punta in piazza: voli indietro di 3 caselle insieme alle foglie.
-2. Nebbia in Val Padana: non vedi il cartello e finisci dritto in Zona Rossa.
-3. Il treno per Milano è soppresso. Di nuovo. Paghi 50 reni di taxi (il tassista è tuo cugino, non fa sconti).
-4. Autovelox sulla Mantovana: sorridi! Paghi 100 reni.
+1. La Signora del Soffiatore ti punta in piazza: voli indietro di 3 caselle insieme alle foglie e a un piccione che non ce l'ha fatta.
+2. Nebbia in Val Padana: non vedi il posto di blocco e lo centri in pieno. Dritto in Zona Rossa.
+3. Il treno per Milano è soppresso. Di nuovo. Paghi 50 reni di taxi: il tassista è tuo cugino e ti fa il prezzo da turista.
+4. Autovelox sulla Mantovana: sorridi! È la foto più bella che hai, la useranno per la lapide. Paghi 100 reni.
 5. Le zanzare della Bassa ti prosciugano. L'AVIS ti rimborsa 50 reni per la donazione involontaria.
 6. Giovanni Mastronardo, il Bestemmiatore, tira un moccolo così potente («#@%&!») che il bancomat si spaventa e sputa banconote. Incassi 150 reni.
 7. Autocertificazione valida! Tienila: ti fa uscire gratis dalla Zona Rossa.
 8. Ti rubano la Graziella in stazione. La ricompri (è la tua) al mercatino: paghi 40 reni.
-9. Vai al Cimitero. No, non in quel senso: solo in visita. Se passi dalle Poste ritiri la pensione.
+9. Vai al Cimitero. Tranquillo, per ora solo in visita: intanto prendi le misure. Se passi dalle Poste ritiri la pensione.
 10. Perizia del geometra: le tue case sono «leggermente abusive». Paghi 40 reni per ogni casetta e 115 per ogni ecomostro.
-11. Fiera di Codogno: la tua vacca vince il concorso bovini. Incassi 100 reni. La vacca non incassa niente.
+11. Fiera di Codogno: la tua vacca vince il concorso bovini. Incassi 100 reni. La vacca non incassa niente e domani è cotoletta.
 12. Il Re della Panchina ti guarda, scuote la testa e ti dice una verità sulla tua vita. Vai alla sua Panchina a riflettere.
-13. C'è un matrimonio a Villa Biancardi e tu ti imbuchi. Vai a Villa Biancardi.
-14. Hai fatto il bagno in roggia. Paghi 80 reni di antibiotici.
+13. Ti imbuchi a un matrimonio a Villa Biancardi e scommetti con lo zio dello sposo su quanto dura. Lui dice sei mesi. Vai a Villa Biancardi.
+14. Hai fatto il bagno in roggia. Ti cresce un terzo capezzolo. Paghi 80 reni di antibiotici.
 15. Hai finito il gorgonzola: corri al supermercato più vicino.
-16. Funerale del prozio: scopri di essere nel testamento. Erediti 120 reni. Piangi lo stesso (di gioia).
-17. La nonna vuole la sua pensione. In contanti. Torna alle Poste.
+16. Muore il prozio Arturo. Al funerale piangi fortissimo, poi il notaio legge il testamento e smetti di colpo. Erediti 120 reni.
+17. La nonna vuole la sua pensione. In contanti. Subito. Torna alle Poste.
+18. Scambio di salma all'obitorio: per un errore delle pompe funebri ti ritrovi al posto di un altro giocatore, e lui al tuo. Nessuno nota la differenza.
+19. Funerale del secolo: è morto quello che doveva soldi a mezza Codogno. TUTTI al Cimitero, a controllare che sia morto davvero.
+20. Sagra della cotenna, il maiale era «quasi fresco»: gastroenterite di massa. TUTTI pagano 30 reni di Imodium, che finiscono nel cappello del Re.
+21. Hai bevuto il «vino del contadino». Ti risvegli in un posto a caso, senza una scarpa e senza dignità.
+22. Arriva la ruspa del Comune: una tua casetta abusiva torna polvere, come il nonno. Se non hai case, incassi 50 reni per onestà involontaria.
+23. Lo zio d'America muore solo come un cane. Sei l'unico parente che ha risposto al notaio: erediti una proprietà libera a caso.
+24. Gratta e Vinci comprato con la pensione della nonna: o vinci 200 reni o ne perdi 100. Lei intanto cena a pane e cipolla.
+25. Ti svegli in una vasca piena di ghiaccio all'Ospedale Civico. Ti manca un rene, ma sul comodino ce ne sono 250. Affarone.
+26. Sbagli funerale: piangi per un'ora uno sconosciuto in prima fila. Per l'imbarazzo lasci 60 reni alla vedova.
 
 **Voci di Paese**
 
 1. In paese si dice che hai fatto i soldi «in modo strano». Ogni giocatore ti paga 20 reni per farti stare zitto.
 2. La perpetua ha saputo TUTTO. Per comprare il silenzio offri da bere: paghi 25 reni a ogni giocatore.
-3. Tua nonna ti allunga 50 reni «per il gelato». Hai 34 anni.
-4. È morta la zia Pina. Eredità: 200 reni e un gatto che ti odia.
-5. L'INPS ti accredita la pensione di uno morto nel 1998. Stai zitto e incassa 150 reni.
-6. Pronto Soccorso: 9 ore di attesa per un'unghia incarnita. Paghi 60 reni di ticket.
-7. Offerta in chiesa: il parroco ti fissa finché non metti la banconota. Paghi 30 reni.
-8. Tombola dell'oratorio: vinci il secondo premio. Un salame e 40 reni.
+3. Tua nonna ti allunga 50 reni «per il gelato». Hai 34 anni e vivi ancora con lei.
+4. È morta la zia Pina. Finalmente. Eredità: 200 reni e un gatto che ti odia quanto ti odiava lei.
+5. L'INPS versa ancora la pensione del nonno, morto nel 1998. Il nonno è in freezer, tu sei in banca. Incassi 150 reni.
+6. Pronto Soccorso, codice bianco: 9 ore di attesa. Quello davanti a te era entrato vivo. Paghi 60 reni di ticket.
+7. Offerta in chiesa: il parroco ti fissa finché non metti la banconota. Paghi 30 reni. Dio vede, il parroco conta.
+8. Tombola dell'oratorio: vinci il secondo premio. Un salame e 40 reni. Il primo premio era un loculo.
 9. Trovi per terra un'autocertificazione già firmata. Tienila: ti fa uscire dalla Zona Rossa.
 10. Ti hanno visto uscire dal bar alle 9 di mattina. In Zona Rossa, a smaltire.
-11. Il dentista «senza fattura» ti fa lo sconto. Paghi comunque 100 reni.
-12. Vendi online l'argenteria della nonna (che è ancora viva). Incassi 90 reni.
+11. Il dentista «senza fattura» ti fa lo sconto. Paghi comunque 100 reni e ti sveglia a schiaffi.
+12. Vendi online l'argenteria della nonna. La nonna è ancora viva, ma per fortuna non ci vede più. Incassi 90 reni.
 13. La Signora del Soffiatore ti scambia per una foglia secca: ti soffia avanti di 2 caselle.
-14. È il tuo compleanno! Ogni giocatore ti regala 10 reni e un biglietto riciclato.
+14. È il tuo compleanno! Ogni giocatore ti regala 10 reni e ti ricorda che ti resta poco.
 15. Giovanni Mastronardo, il Bestemmiatore, ti «benedice» la macchina a modo suo: BIP! BIP! BIIIP! Dallo spavento passa la revisione senza freni. Risparmi 70 reni.
 16. Il Re della Panchina ti dà un consiglio finanziario migliore di quello del tuo commercialista. Incassi 100 reni e ne lasci 10 nel suo cappello.
-17. Assemblea di condominio: 4 ore per scegliere il colore del cancello. Paghi 15 reni per casetta e 60 per ecomostro.
+17. Assemblea di condominio: 4 ore per scegliere il colore del cancello. Uno muore di noia, non se ne accorge nessuno. Paghi 15 reni per casetta e 60 per ecomostro.
+18. In paese gira voce che il più ricco del tavolo «ha l'amante a Casale». Per il tuo silenzio ti allunga 80 reni.
+19. Patrimoniale a sorpresa: il più ricco del tavolo versa 100 reni al più povero. Il povero ringrazia, il ricco gli augura un malanno.
+20. Il Re della Panchina guarda il più povero del tavolo, si commuove e gli rovescia in testa il cappello con tutte le monete.
+21. Ti arriva una cartella esattoriale intestata a tuo padre, morto da dieci anni. I debiti si ereditano: paghi il 10% dei tuoi reni.
+22. Colletta per la corona di fiori del vicino. Non lo sopportava nessuno, ma TUTTI pagano 20 reni: l'occhio della gente vuole la sua parte.
+23. Il giornale pubblica per errore il TUO necrologio. Arrivano corone e buste: incassi 130 reni e scopri cosa pensavano davvero di te.
+24. Il medico ti dà sei mesi di vita. Poi guarda meglio: era la cartella di un altro. Per festeggiare paghi 15 reni a ogni giocatore.
+25. Tuo cugino apre un'impresa di pompe funebri e ti fa socio: «è l'unico settore dove il cliente non reclama». Incassi 110 reni.
+26. Scambio di culle scoperto dopo quarant'anni: non sei chi credevi di essere. Ti scambi di posto con un altro giocatore, e pure di madre.
 
 ## 7. Pedine
 
