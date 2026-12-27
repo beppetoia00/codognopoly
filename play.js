@@ -1,6 +1,6 @@
 /* CODOGNOPOLY — controller sul telefono. */
 (function () {
-  const D = CDATA, E = CENGINE, U = CU, $ = U.$;
+  const D = CDATA, E = CENGINE, U = CU, $ = U.$, Snd = U.Snd;
   const qs = new URLSearchParams(location.search);
   const LOCAL = CNET.LOCAL;
   const room = LOCAL ? LOCAL.room : (qs.get('r') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
@@ -34,7 +34,7 @@
     const busy = first ? 0 : Math.min(s.busy || 0, 20000);
     if (s.auction) s._aucEnd = Date.now() + (s.rem || 0);
     const myRoll = nf.find((f) => f.t === 'roll' && f.p === idx);
-    if (myRoll) { U.setDie(pd[0], myRoll.d[0], true); U.setDie(pd[1], myRoll.d[1], true); vib(60); }
+    if (myRoll) { U.setDie(pd[0], myRoll.d[0], true); U.setDie(pd[1], myRoll.d[1], true); vib(60); Snd.dice(); }
     clearTimeout(pendT); lockUntil = Date.now() + busy;
     const commit = () => { const prev = S; S = s; me = idx; waiting = false; aucEnd = s._aucEnd || 0; render(); notify(prev, nf); };
     if ((waiting || nf.some((f) => SUSP.includes(f.t))) && busy > 0) {
@@ -45,12 +45,18 @@
   function notify(prev, nf) {
     if (me < 0) return;
     nf.forEach((f) => {
-      if (f.t === 'rent' && f.to === me) toast(`💰 ${S.players[f.p].name} ti paga ${U.fmt(-f.amt)} reni`);
-      if (f.t === 'rent' && f.p === me) vib([80, 40, 80]);
-      if (f.t === 'bankrupt' && f.p === me) vib(600);
+      if (f.t === 'rent' && f.to === me) { toast(`💰 ${S.players[f.p].name} ti paga ${U.fmt(-f.amt)} reni`); Snd.coin(); }
+      if (f.t === 'rent' && f.p === me) { vib([80, 40, 80]); Snd.bad(); }
+      if (f.t === 'bankrupt' && f.p === me) { vib(600); Snd.doom(); }
+      if (f.p !== me) return;
+      if (f.t === 'buy') Snd.register();
+      if (f.t === 'build') { vib([40, 60, 40, 60, 40]); if (f.up) Snd.build(); else Snd.crash(); }
+      if (f.t === 'cash') { if (f.amt >= 0) Snd.coin(); else Snd.bad(); }
+      if (f.t === 'pot') Snd.win();
+      if (f.t === 'jail') Snd.jail();
     });
     const myTurn = S.phase === 'play' && S.turn === me && S.sub === 'roll';
-    if (myTurn && !wasMyTurn) { vib([120, 60, 120]); if (tab !== 'game' && sheetPos < 0) { /* resta dove sei, ma segnala */ } }
+    if (myTurn && !wasMyTurn) { vib([120, 60, 120]); Snd.turn(); if (tab !== 'game' && sheetPos < 0) { /* resta dove sei, ma segnala */ } }
     wasMyTurn = S.phase === 'play' && S.turn === me;
   }
 
@@ -200,6 +206,7 @@
       <li>Se non compri, la proprietà va all'<b>asta</b> tra tutti.</li>
       <li>Vince l'ultimo che non è fallito.</li></ul></div>`;
     h += `<div class="box mut">Tavolo <b style="color:var(--acid)">${room}</b></div>`;
+    if (!LOCAL) h += `<button class="sm" data-a="sfx" data-nolock="1">${Snd.on ? '🔊 Suoni del telefono: ACCESI' : '🔇 Suoni del telefono: SPENTI'}</button>`;
     if (S.phase === 'play' && me === 0) {
       h += `<div class="box col"><h3>Capotavola</h3>${B('endgame', 'CHIUDI PARTITA: VINCE IL PIÙ RICCO', 'sm')}`;
       S.players.forEach((p, i) => { if (i !== me && !p.out) h += B('kick', `Espelli ${U.esc(p.name)} (se n'è andato)`, 'sm red', `data-who="${i}"`); });
@@ -276,6 +283,7 @@
       case 'settok': send({ t: 'setme', tok: +b.dataset.tok }); break;
       case 'sheet': sheetPos = pos; renderSheet(); break;
       case 'close': sheetPos = -1; renderSheet(); break;
+      case 'sfx': Snd.setSfx(!Snd.on); if (Snd.on) Snd.turn(); render(); break;
       case 'build': case 'sell': case 'mort': case 'unmort': send({ t: a, pos }); break;
       case 'tsel': draft.to = +b.dataset.to; draft.r = { cash: 0, props: [], cards: 0 }; render(); break;
       case 'tcash': { const d = draft[b.dataset.side], max = S.players[b.dataset.side === 'g' ? me : draft.to].cash; d.cash = Math.max(0, Math.min(max, d.cash + +b.dataset.d)); render(); break; }
@@ -319,6 +327,8 @@
       setTimeout(() => { if (!gotState) $('#joinMsg').textContent = 'Tavolo ' + room + ' non trovato. Controlla che la TV sia accesa e riprova a inquadrare il QR.'; }, 7000);
     } catch (e) { $('#joinMsg').textContent = 'Non riesco a collegarmi. Controlla internet e ricarica.'; }
   }
+  // Nell'anteprima i telefoni stanno zitti: l'audio lo fa il tabellone.
+  if (!LOCAL) ['pointerdown', 'keydown'].forEach((ev) => document.addEventListener(ev, () => Snd.init(), { passive: true }));
   U.wakeLock(); start();
   window.__ph = { get S() { return S; }, get me() { return me; } };
 })();

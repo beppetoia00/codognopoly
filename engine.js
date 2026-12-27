@@ -4,7 +4,11 @@
   const N = D.N;
 
   const DUR = { roll: 1900, jump: 1000, card: 4300, rent: 1500, cash: 900, buy: 1300, build: 1000, jail: 1700, toast: 1300, bankrupt: 3200, win: 500, pot: 1800, turn: 700, trade: 1800 };
-  function dur(f) { return f.t === 'move' ? Math.abs(f.n) * 240 + 400 : (DUR[f.t] || 0); }
+  function dur(f) {
+    if (f.t === 'move') return Math.abs(f.n) * 240 + 400;
+    if (f.t === 'build') return f.up ? (f.h === 5 ? 3500 : 2600) : 1800; // il cantiere si deve vedere
+    return DUR[f.t] || 0;
+  }
 
   function newState(room) {
     return { v: 1, room, phase: 'lobby', players: [], own: {}, turn: 0, sub: 'roll', dice: [0, 0], dbl: 0, again: false, pot: 0,

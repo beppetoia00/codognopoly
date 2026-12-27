@@ -18,12 +18,13 @@
     <div id="board">
       <div id="center">
         <div id="logo"><div class="logoTxt creep">COD<span class="sk">💀</span>GNOPOLY</div><div class="tag">LA BASSA NON PERDONA</div></div>
-        <div id="diceBox"></div>
+        <div id="diceBox"><div id="diceSum"></div></div>
         <div id="status"></div>
         <div id="auction" class="hidden"></div>
         <div class="deck imp"><span>💥</span><b>IMPREVISTI</b></div>
         <div class="deck voc"><span>🗣️</span><b>VOCI DI PAESE</b></div>
         <div id="banner"></div>
+        <div id="site" class="hidden"></div>
         <div id="cardBox" class="hidden"><div class="cardIn"><div class="cardDeck"></div><div class="cardTxt"></div><div class="cardWho"></div></div></div>
       </div>
       <div id="tokens"></div>
@@ -36,7 +37,7 @@
     <div id="tradeBox" class="hidden"></div>
     <div class="sideTitle">CRONACA NERA</div>
     <div id="log"></div>
-    <div class="tvBtns"><button id="bSound">🔊</button><button id="bFull">⛶</button><button id="bNew">Nuova partita</button></div>
+    <div class="tvBtns"><button id="bMusic" title="Musica">🎵</button><button id="bSound" title="Effetti sonori">🔊</button><input id="vol" type="range" min="0" max="100" title="Volume"><button id="bFull" title="Schermo intero">⛶</button><button id="bNew">Nuova partita</button></div>
   </aside>
 </div>
 
@@ -70,6 +71,7 @@
 
 <div id="winner" class="overlay hidden"><div class="dlg wide"><div id="winIn"></div><button id="bRematch">RIVINCITA</button></div></div>
 <div id="bigFx" class="hidden"></div>
+<div id="audioHint" class="hidden">🔇 Clicca un punto qualsiasi dello schermo (o premi OK sul telecomando) per accendere musica ed effetti</div>
 
 <script src="vendor/mqtt.min.js"></script>
 <script src="vendor/qrcode.js"></script>
